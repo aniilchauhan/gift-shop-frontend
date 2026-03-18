@@ -7,13 +7,14 @@ import Link from "next/link";
 import { ArrowRight, Sparkles } from "lucide-react";
 
 const categories = [
-  { id: "1", name: "For Her", count: "120+ Items", image: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&q=90" },
-  { id: "2", name: "For Him", count: "85+ Items", image: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=600&q=90" },
+  { id: "1", name: "For Her", count: "2,500+ Curated", image: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&q=90" },
+  { id: "2", name: "For Him", count: "85+ Selects", image: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=600&q=90" },
   { id: "3", name: "Cakes", count: "40+ Flavors", image: "https://images.unsplash.com/photo-1578985543813-28959b39f15d?w=600&q=90" },
   { id: "4", name: "Flowers", count: "60+ Blooms", image: "https://images.unsplash.com/photo-1561181286-d3fee7d55364?w=600&q=90" },
-  { id: "5", name: "Luxe", count: "25+ Hampers", image: "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=600&q=90" },
-  { id: "6", name: "GenZ", count: "50+ Trending", image: "https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=600&q=90" },
+  { id: "5", name: "Luxe", count: "1,000+ Boutique", image: "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=600&q=90" },
+  { id: "6", name: "GenZ", count: "500+ Trending", image: "https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=600&q=90" },
 ];
+
 
 export default function CategoryList() {
   return (

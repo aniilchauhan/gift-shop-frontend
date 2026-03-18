@@ -49,9 +49,11 @@ export default function Navbar() {
 
   return (
     <nav className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-700 px-6 py-6 md:px-12",
-        isScrolled ? "py-4" : "py-10"
+        "fixed top-0 left-0 right-0 z-50 transition-all duration-700 px-6 md:px-12",
+        isScrolled ? "py-2" : "py-4"
       )}>
+
+
       <div className={cn(
           "max-w-[14000px] mx-auto rounded-[2.5rem] transition-all duration-700 flex items-center justify-between px-8 md:px-12 py-4 relative group",
           isScrolled 

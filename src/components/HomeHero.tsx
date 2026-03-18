@@ -41,7 +41,8 @@ export default function HomeHero() {
   }, []);
 
   return (
-    <div className="relative w-full h-[75vh] md:h-[85vh] min-h-[600px] max-h-[900px] overflow-hidden bg-background rounded-[3rem] md:rounded-[4rem] mt-4 shadow-[0_50px_100px_-20px_rgba(0,0,0,0.5)] border border-white/5 transition-colors duration-500">
+    <div className="relative w-full h-[60vh] md:h-[70vh] min-h-[500px] max-h-[800px] overflow-hidden bg-background rounded-[3rem] md:rounded-[4rem] shadow-[0_50px_100px_-20px_rgba(0,0,0,0.5)] border border-white/5 transition-colors duration-500">
+
       <AnimatePresence mode="wait">
         <motion.div
           key={current}
@@ -69,8 +70,9 @@ export default function HomeHero() {
           <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black to-transparent opacity-80" />
           
-          <div className="absolute inset-0 flex flex-col justify-end p-10 md:p-16 lg:p-24 max-w-6xl">
-            <div className="space-y-10">
+          <div className="absolute inset-0 flex flex-col justify-end p-10 md:p-16 lg:p-24 pt-6 md:pt-8 max-w-6xl">
+            <div className="space-y-6">
+
               <motion.div
                 initial={{ x: -40, opacity: 0 }}
                 animate={{ x: 0, opacity: 1 }}
@@ -87,7 +89,7 @@ export default function HomeHero() {
                 initial={{ y: 60, opacity: 0, skewY: 5 }}
                 animate={{ y: 0, opacity: 1, skewY: 0 }}
                 transition={{ delay: 0.7, duration: 1, ease: [0.23, 1, 0.32, 1] }}
-                className="text-6xl md:text-8xl lg:text-[10vw] font-playfair font-black text-white leading-[0.85] tracking-tighter italic"
+                className="text-5xl md:text-7xl lg:text-[8vw] font-playfair font-black text-white leading-[0.85] tracking-tighter italic"
               >
                 {banners[current].title.split('\n').map((line, i) => (
                     <span key={i} className="block last:text-primary last:not-italic">{line}</span>
@@ -109,11 +111,11 @@ export default function HomeHero() {
                 transition={{ delay: 1.2 }}
                 className="flex flex-wrap gap-8 pt-6"
               >
-                <button className="bg-primary hover:bg-white hover:text-black text-white font-black px-16 py-8 rounded-[2rem] shadow-2xl shadow-primary/40 flex items-center gap-4 group transition-all duration-700 active:scale-95 text-[10px] uppercase tracking-[0.4em]">
+                <button className="bg-primary hover:bg-white hover:text-black text-white font-black px-10 py-5 rounded-[1.5rem] shadow-2xl shadow-primary/40 flex items-center gap-4 group transition-all duration-700 active:scale-95 text-[10px] uppercase tracking-[0.4em]">
                   View Manifest
                   <ArrowRight className="w-5 h-5 group-hover:translate-x-2 transition-transform duration-500" />
                 </button>
-                <button className="bg-white/5 hover:bg-white text-white hover:text-black backdrop-blur-3xl border border-white/10 font-black px-16 py-8 rounded-[2rem] transition-all duration-700 active:scale-95 text-[10px] uppercase tracking-[0.4em]">
+                <button className="bg-white/5 hover:bg-white text-white hover:text-black backdrop-blur-3xl border border-white/10 font-black px-10 py-5 rounded-[1.5rem] transition-all duration-700 active:scale-95 text-[10px] uppercase tracking-[0.4em]">
                   The Protocol
                 </button>
               </motion.div>

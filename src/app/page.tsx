@@ -208,8 +208,61 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* The Women's Edit - New Mega Section */}
+      <section className="mb-32 overflow-hidden">
+        <div className="flex flex-col md:flex-row items-end justify-between mb-16 gap-8">
+          <div className="max-w-xl">
+            <div className="inline-flex items-center gap-2 text-primary font-black text-[10px] uppercase tracking-[0.3em] mb-4">
+                <Crown className="w-4 h-4" />
+                The Exclusive Edit
+            </div>
+            <h2 className="text-4xl md:text-6xl font-playfair font-black text-foreground italic transition-colors">
+                For Her <span className="not-italic text-primary">Signature.</span>
+            </h2>
+            <p className="mt-6 text-foreground/40 font-medium leading-relaxed">
+                Discover over 2,500+ curated manifestations. From artisanal jewelry to niche fragrances, 
+                every piece is a tribute to her excellence.
+            </p>
+          </div>
+          <Link 
+            href="/shop?store=Luxe" 
+            className="group flex items-center gap-3 text-[10px] font-black uppercase tracking-[0.2em] text-foreground hover:text-primary transition-all pb-2 border-b-2 border-border hover:border-primary"
+          >
+            Enter The Vault
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
+          {[
+            { name: "Jewelry", count: "850+ items", img: "1515562141207-7a88fb7ce338", cat: "For Her - Jewelry", store: "Luxe" },
+            { name: "Perfumes", count: "420+ items", img: "1588776813702-ae177a41d891", cat: "For Her - Perfumes", store: "Luxe" },
+            { name: "Ethnic Wear", count: "600+ items", img: "1610030169742-de7c0c2d3895", cat: "For Her - Ethnic Wear", store: "Luxe" },
+            { name: "Watches", count: "340+ items", img: "1546868871-7041f2a55e12", cat: "For Her - Watches", store: "Luxe" },
+          ].map((item, i) => (
+            <Link 
+              key={i} 
+              href={`/shop?store=${item.store}&category=${item.cat}`}
+              className="group relative aspect-[3/4] rounded-[3rem] overflow-hidden shadow-2xl transition-all duration-700 hover:-translate-y-4"
+            >
+              <Image 
+                src={`https://images.unsplash.com/photo-${item.img}?w=800&q=90`}
+                alt={item.name}
+                fill
+                className="object-cover group-hover:scale-110 transition-transform duration-1000 brightness-[0.85] group-hover:brightness-100"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-10 flex flex-col justify-end">
+                  <h4 className="text-white font-playfair text-3xl font-black italic mb-2 tracking-tight">{item.name}.</h4>
+                  <p className="text-white/60 font-black text-[10px] uppercase tracking-widest">{item.count}</p>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       {/* Luxury Tiers / Brand Sections */}
       <section className="grid md:grid-cols-2 gap-10">
+
         <div className="group bg-accent/40 dark:bg-card/40 rounded-[4rem] p-12 md:p-16 relative overflow-hidden transition-all duration-700 hover:shadow-2xl border border-border/10">
           <div className="relative z-10 space-y-8">
             <Crown className="w-12 h-12 text-primary animate-float" />

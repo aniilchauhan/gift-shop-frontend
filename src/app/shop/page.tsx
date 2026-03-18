@@ -25,10 +25,11 @@ import apiClient from "@/api/client";
 import { cn } from "@/lib/utils";
 
 const ALL_CATEGORIES = {
-    Essentials: ['All', 'For Her', 'For Him', 'Cakes', 'Flowers', 'Plants', 'Home Decor'],
-    Luxe: ['All', 'For Her', 'For Him', 'Jewelry', 'Chocolates', 'Combos'],
-    GenZ: ['All', 'For Her', 'For Him', 'Personalized', 'Greeting Cards'],
+    Essentials: ['All', 'For Her - Clothing', 'For Her - Footwear', 'Flowers', 'Cakes', 'Plants', 'Home Decor'],
+    Luxe: ['All', 'For Her - Jewelry', 'For Her - Watches', 'For Her - Perfumes', 'For Her - Ethnic Wear', 'Chocolates', 'Combos'],
+    GenZ: ['All', 'For Her - Bags', 'For Her - Makeup', 'Personalized', 'Greeting Cards'],
 };
+
 
 // Fallback products 
 const MOCK_PRODUCTS: Product[] = [
