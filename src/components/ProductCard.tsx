@@ -30,10 +30,10 @@ export default function ProductCard({ product }: ProductCardProps) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.8, ease: [0.23, 1, 0.32, 1] }}
-      className="group relative bg-card rounded-[3.5rem] overflow-hidden border border-border/40 hover:border-primary/30 transition-all duration-700 shadow-2xl hover:-translate-y-4"
+      className="group relative bg-card rounded-[1.5rem] overflow-hidden border border-border/40 hover:border-primary/30 transition-all duration-700 shadow-2xl hover:-translate-y-2"
     >
       {/* Visual Substrate */}
-      <div className="relative aspect-[4/5] overflow-hidden bg-accent/20">
+      <div className="relative aspect-square overflow-hidden bg-accent/20">
         <Link href={`/product/${product._id}`}>
             <Image 
                 src={product.imageUrl} 
@@ -44,15 +44,15 @@ export default function ProductCard({ product }: ProductCardProps) {
         </Link>
         
         {/* Cinematic Badges */}
-        <div className="absolute top-8 left-0 flex flex-col gap-3 z-10">
+        <div className="absolute top-4 left-0 flex flex-col gap-2 z-10">
           {product.badge && (
-            <div className="bg-primary text-white text-[9px] font-black tracking-[0.3em] px-6 py-3 rounded-r-2xl shadow-2xl uppercase italic">
+            <div className="bg-primary text-white text-[8px] font-black tracking-[0.2em] px-3 py-1.5 rounded-r-xl shadow-2xl uppercase italic">
               {product.badge}
             </div>
           )}
           {discount > 0 && (
-            <div className="bg-white/80 dark:bg-black/60 backdrop-blur-xl text-foreground dark:text-white text-[9px] font-black tracking-[0.3em] px-6 py-3 rounded-r-2xl shadow-2xl uppercase border border-border/20 dark:border-white/10">
-              -{discount}% SECURED
+            <div className="bg-white/80 dark:bg-black/60 backdrop-blur-xl text-foreground dark:text-white text-[8px] font-black tracking-[0.2em] px-3 py-1.5 rounded-r-xl shadow-2xl uppercase border border-border/20 dark:border-white/10">
+              -{discount}%
             </div>
           )}
         </div>
@@ -61,29 +61,29 @@ export default function ProductCard({ product }: ProductCardProps) {
         <button 
             onClick={() => toggleWishlist(product)}
             className={cn(
-                "absolute top-8 right-8 w-14 h-14 rounded-2xl backdrop-blur-3xl flex items-center justify-center transition-all duration-700 shadow-2xl z-20 group/heart",
+                "absolute top-4 right-4 w-10 h-10 rounded-xl backdrop-blur-3xl flex items-center justify-center transition-all duration-700 shadow-2xl z-20 group/heart",
                 inWishlist 
                     ? "bg-primary text-white" 
                     : "bg-white/60 dark:bg-black/40 text-foreground/60 dark:text-white/40 border border-border/20 dark:border-white/10 hover:bg-foreground hover:text-background"
             )}
         >
-          <Heart className={cn("w-6 h-6 transition-all duration-500 group-hover/heart:scale-125", inWishlist && "fill-current")} />
+          <Heart className={cn("w-4 h-4 transition-all duration-500 group-hover/heart:scale-125", inWishlist && "fill-current")} />
         </button>
 
         {/* Global Action Overlay */}
-        <div className="absolute inset-x-0 bottom-0 p-8 translate-y-20 group-hover:translate-y-0 transition-transform duration-700 opacity-0 group-hover:opacity-100 flex gap-4 z-30">
+        <div className="absolute inset-x-0 bottom-0 p-4 translate-y-20 group-hover:translate-y-0 transition-transform duration-700 opacity-0 group-hover:opacity-100 flex gap-2 z-30">
             <button 
                 onClick={() => addToCart(product)}
-                className="flex-1 bg-foreground text-background hover:bg-primary hover:text-white font-black py-5 rounded-[1.5rem] shadow-2xl transition-all active:scale-95 text-[9px] uppercase tracking-[0.4em] flex items-center justify-center gap-3 group/cart"
+                className="flex-1 bg-foreground text-background hover:bg-primary hover:text-white font-black py-3 rounded-xl shadow-2xl transition-all active:scale-95 text-[8px] uppercase tracking-[0.2em] flex items-center justify-center gap-2 group/cart"
             >
-                <Zap className="w-3.5 h-3.5 group-hover/cart:animate-pulse" />
-                Capture
+                <Zap className="w-3 h-3 group-hover/cart:animate-pulse" />
+                Add
             </button>
             <Link 
                 href={`/product/${product._id}`}
-                className="w-16 bg-white/60 dark:bg-black/40 hover:bg-foreground hover:text-background text-foreground dark:text-white backdrop-blur-3xl rounded-[1.5rem] flex items-center justify-center transition-all active:scale-95 border border-border/20 dark:border-white/10"
+                className="w-10 bg-white/60 dark:bg-black/40 hover:bg-foreground hover:text-background text-foreground dark:text-white backdrop-blur-3xl rounded-xl flex items-center justify-center transition-all active:scale-95 border border-border/20 dark:border-white/10"
             >
-                <Eye className="w-5 h-5" />
+                <Eye className="w-4 h-4" />
             </Link>
         </div>
         
@@ -92,46 +92,46 @@ export default function ProductCard({ product }: ProductCardProps) {
       </div>
 
       {/* Metadata Layer */}
-      <div className="p-10 bg-card transition-colors duration-500">
+      <div className="p-4 bg-card transition-colors duration-500">
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-2">
-            <div className="w-1.5 h-1.5 bg-primary rounded-full animate-pulse" />
-            <span className="text-[10px] font-black text-foreground/40 dark:text-foreground/30 uppercase tracking-[0.4em] transition-colors duration-500">{product.category}</span>
+            <div className="w-1 h-1 bg-primary rounded-full animate-pulse" />
+            <span className="text-[8px] font-black text-foreground/40 dark:text-foreground/30 uppercase tracking-[0.2em] transition-colors duration-500">{product.category}</span>
           </div>
           {product.rating && (
-            <div className="flex items-center gap-2 text-[10px] font-black text-primary px-1">
-              <Star className="w-3.5 h-3.5 fill-current" />
+            <div className="flex items-center gap-1 text-[9px] font-black text-primary px-1">
+              <Star className="w-3 h-3 fill-current" />
               {product.rating}
             </div>
           )}
         </div>
         
         <Link href={`/product/${product._id}`}>
-            <h3 className="font-playfair text-2xl md:text-3xl font-black italic text-foreground mb-4 line-clamp-1 group-hover:text-primary transition-colors duration-700 tracking-tighter">
+            <h3 className="font-playfair text-lg md:text-xl font-black italic text-foreground mb-1 line-clamp-1 group-hover:text-primary transition-colors duration-700 tracking-tighter">
             {product.name}
             </h3>
         </Link>
         
-        <p className="text-sm text-foreground/60 line-clamp-2 mb-8 font-medium italic leading-relaxed transition-colors duration-500">
+        <p className="text-[10px] text-foreground/60 line-clamp-1 mb-3 font-medium italic transition-colors duration-500">
           {product.description}
         </p>
 
-        <div className="flex items-end justify-between border-t border-border/10 dark:border-white/5 pt-8 transition-colors duration-500">
+        <div className="flex items-end justify-between border-t border-border/10 dark:border-white/5 pt-4 transition-colors duration-500">
             <div className="flex flex-col">
-                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-foreground/30 mb-2 transition-colors duration-500">Manifest Value</span>
-                <div className="flex items-center gap-4">
-                    <span className="text-3xl font-black text-foreground italic tracking-tighter group-hover:scale-110 origin-left transition-all duration-700">₹{product.price}</span>
+                <span className="text-[8px] font-black uppercase tracking-[0.2em] text-foreground/30 mb-1 transition-colors duration-500">Price</span>
+                <div className="flex items-center gap-2">
+                    <span className="text-xl font-black text-foreground italic tracking-tighter group-hover:scale-105 origin-left transition-all duration-700">₹{product.price}</span>
                     {product.originalPrice && (
-                        <span className="text-sm text-foreground/30 line-through font-bold transition-colors duration-500">₹{product.originalPrice}</span>
+                        <span className="text-[10px] text-foreground/30 line-through font-bold transition-colors duration-500">₹{product.originalPrice}</span>
                     )}
                 </div>
             </div>
             
             <Link 
                 href={`/product/${product._id}`}
-                className="w-14 h-14 rounded-2xl bg-accent dark:bg-white/5 hover:bg-primary/20 flex items-center justify-center transition-all group/arrow"
+                className="w-10 h-10 rounded-xl bg-accent dark:bg-white/5 hover:bg-primary/20 flex items-center justify-center transition-all group/arrow"
             >
-                <ArrowUpRight className="w-6 h-6 text-foreground/30 dark:text-foreground/20 group-hover/arrow:text-primary transition-all group-hover/arrow:translate-x-1 group-hover/arrow:-translate-y-1" />
+                <ArrowUpRight className="w-4 h-4 text-foreground/30 dark:text-foreground/20 group-hover/arrow:text-primary transition-all group-hover/arrow:translate-x-0.5 group-hover/arrow:-translate-y-0.5" />
             </Link>
         </div>
       </div>

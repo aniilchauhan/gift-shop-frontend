@@ -20,23 +20,23 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   const footerLinks = {
-    Vault: [
-      { name: "All Archives", href: "/shop" },
-      { name: "Elite Selection", href: "/shop/best-sellers" },
-      { name: "New Manifestations", href: "/shop/new-arrivals" },
-      { name: "Protocol Credits", href: "/shop/gift-cards" },
+    Shop: [
+      { name: "All Products", href: "/shop" },
+      { name: "Best Sellers", href: "/shop/best-sellers" },
+      { name: "New Arrivals", href: "/shop/new-arrivals" },
+      { name: "Gift Cards", href: "/shop/gift-cards" },
     ],
-    Nexus: [
-      { name: "Neural Center", href: "/help" },
+    Support: [
+      { name: "Help Center", href: "/help" },
       { name: "Track Order", href: "/track-order" },
-      { name: "Transit Systems", href: "/shipping" },
-      { name: "Resolution", href: "/returns" },
+      { name: "Shipping Info", href: "/shipping" },
+      { name: "Returns", href: "/returns" },
     ],
-    Entity: [
-      { name: "Origins", href: "/about" },
-      { name: "Expansion", href: "/careers" },
-      { name: "Legal Protocol", href: "/privacy" },
-      { name: "Conditions", href: "/terms" },
+    About: [
+      { name: "Our Story", href: "/about" },
+      { name: "Careers", href: "/careers" },
+      { name: "Privacy Policy", href: "/privacy" },
+      { name: "Terms of Service", href: "/terms" },
     ]
   };
 
@@ -59,10 +59,10 @@ export default function Footer() {
               </span>
             </Link>
             <p className="text-foreground/70 dark:text-foreground/40 max-w-sm leading-relaxed text-sm font-medium italic transition-colors duration-500">
-                Architecting the future of human connection through curated neural artifacts and seamless digital-to-physical manifestation.
+                Your premier destination for handpicked luxury gifts that make every moment special and unforgettable.
             </p>
             <div className="flex flex-col gap-6">
-                <span className="text-[10px] font-black uppercase tracking-[0.4em] text-primary">Sync with Nexus</span>
+                <span className="text-[10px] font-black uppercase tracking-[0.4em] text-primary">Follow Us</span>
                 <div className="flex items-center gap-5">
                     {[Instagram, Facebook, Twitter, Youtube].map((Icon, i) => (
                         <button 
@@ -98,13 +98,13 @@ export default function Footer() {
 
           {/* Protocol Subscription */}
           <div className="lg:col-span-1 space-y-10">
-            <h4 className="text-[10px] font-black uppercase tracking-[0.4em] text-foreground/40 dark:text-foreground/20 pl-4 border-l border-primary/30 transition-colors duration-500">Manifesto</h4>
+            <h4 className="text-[10px] font-black uppercase tracking-[0.4em] text-foreground/40 dark:text-foreground/20 pl-4 border-l border-primary/30 transition-colors duration-500">Newsletter</h4>
             <div className="space-y-6">
-                <p className="text-xs text-foreground/60 dark:text-foreground/30 leading-relaxed font-bold italic transition-colors duration-500">Join the elite protocol for exclusive artifact drops.</p>
+                <p className="text-xs text-foreground/60 dark:text-foreground/30 leading-relaxed font-bold italic transition-colors duration-500">Subscribe for exclusive gift ideas and updates.</p>
                 <div className="relative group">
                     <input 
                         type="email" 
-                        placeholder="Neural Address..." 
+                        placeholder="Your Email..." 
                         className="w-full bg-accent dark:bg-white/5 border border-border/30 dark:border-white/10 rounded-2xl px-6 py-4 text-xs font-black uppercase tracking-widest focus:outline-none focus:border-primary/50 transition-all placeholder:text-foreground/30 text-foreground"
                     />
                     <button className="absolute right-2 top-2 w-10 h-10 bg-primary rounded-xl flex items-center justify-center hover:scale-110 active:scale-90 transition-all shadow-lg shadow-primary/20">
@@ -120,11 +120,11 @@ export default function Footer() {
           <div className="flex flex-col md:flex-row items-center gap-10">
             <div className="flex items-center gap-4 text-[9px] font-black uppercase tracking-[0.4em] text-foreground/20">
                 <ShieldCheck className="w-4 h-4 text-primary" />
-                <span>&copy; {currentYear} GiftOracle Systems</span>
+                <span>&copy; {currentYear} GiftOracle</span>
             </div>
             <div className="flex items-center gap-8 text-[9px] font-black uppercase tracking-[0.4em] text-foreground/10">
-              <Link href="/privacy" className="hover:text-primary transition-colors">Privacy Protocol</Link>
-              <Link href="/terms" className="hover:text-primary transition-colors">Usage Charter</Link>
+              <Link href="/privacy" className="hover:text-primary transition-colors">Privacy Policy</Link>
+              <Link href="/terms" className="hover:text-primary transition-colors">Terms of Use</Link>
             </div>
           </div>
           

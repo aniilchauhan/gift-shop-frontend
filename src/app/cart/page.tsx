@@ -34,17 +34,17 @@ export default function CartPage() {
         </div>
         <div className="inline-flex items-center gap-2 text-primary font-black text-[10px] uppercase tracking-[0.4em] mb-4">
             <Sparkles className="w-4 h-4" />
-            Collection Empty
+            Cart Empty
         </div>
-        <h1 className="text-4xl md:text-6xl font-playfair font-black mb-6 italic tracking-tighter">Your Bag is <span className="text-foreground/20">Awaiting...</span></h1>
+        <h1 className="text-4xl md:text-6xl font-playfair font-black mb-6 italic tracking-tighter">Your Bag is <span className="text-foreground/20">Empty.</span></h1>
         <p className="text-foreground/40 mb-12 text-center max-w-sm font-semibold leading-relaxed">
-          The finest treasures are yet to be claimed. Begin your curation journey now.
+          Find the perfect gifts for your loved ones today.
         </p>
         <Link 
           href="/shop"
           className="bg-primary text-white font-black px-12 py-6 rounded-[2rem] shadow-2xl shadow-primary/40 transition-all hover:bg-foreground hover:text-background active:scale-95 text-[10px] uppercase tracking-[0.3em]"
         >
-          Curate Now
+          Shop Now
         </Link>
       </div>
     );
@@ -57,17 +57,17 @@ export default function CartPage() {
           <div>
             <div className="inline-flex items-center gap-2 text-primary font-black text-[10px] uppercase tracking-[0.4em] mb-4">
                 <ShoppingBag className="w-4 h-4" />
-                The Gifting Bag
+                Shopping Bag
             </div>
             <h1 className="text-6xl md:text-8xl font-playfair font-black tracking-tighter italic leading-none">
-                Your <span className="not-italic text-primary">Curation.</span>
+                Your <span className="not-italic text-primary">Items.</span>
             </h1>
           </div>
           <button 
             onClick={clear}
             className="text-[10px] font-black uppercase tracking-[0.2em] text-foreground/20 hover:text-red-500 transition-all flex items-center gap-2 border-b border-transparent hover:border-red-500 pb-2"
           >
-            Purge All Items
+            Clear All
           </button>
         </div>
 
@@ -145,22 +145,22 @@ export default function CartPage() {
           <div className="lg:sticky lg:top-32 space-y-10">
             <div className="bg-card dark:bg-[#0f0f0f] text-foreground dark:text-white rounded-[4rem] p-12 border border-border/10 dark:border-white/5 shadow-2xl relative overflow-hidden transition-colors duration-500">
               <div className="absolute top-0 right-0 w-32 h-32 bg-primary/20 blur-[80px] -mr-16 -mt-16 pointer-events-none" />
-              <h2 className="text-4xl font-playfair font-black mb-12 italic border-b border-border/10 dark:border-white/10 pb-10 transition-colors duration-500">Manifest</h2>
+              <h2 className="text-4xl font-playfair font-black mb-12 italic border-b border-border/10 dark:border-white/10 pb-10 transition-colors duration-500">Summary</h2>
               
               <div className="space-y-6 mb-12">
                 <div className="flex justify-between items-center">
-                  <span className="text-[10px] font-black uppercase tracking-[0.3em] text-foreground/30 dark:text-white/30 transition-colors duration-500">Atmosphere Cost</span>
+                  <span className="text-[10px] font-black uppercase tracking-[0.3em] text-foreground/30 dark:text-white/30 transition-colors duration-500">Subtotal</span>
                   <span className="text-sm font-bold italic tracking-tight">₹{total}</span>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="text-[10px] font-black uppercase tracking-[0.3em] text-foreground/30 dark:text-white/30 transition-colors duration-500">Priority Passage</span>
-                  <span className="text-xs font-black text-primary uppercase tracking-[0.2em] italic">Complimentary</span>
+                  <span className="text-[10px] font-black uppercase tracking-[0.3em] text-foreground/30 dark:text-white/30 transition-colors duration-500">Shipping</span>
+                  <span className="text-xs font-black text-primary uppercase tracking-[0.2em] italic">Free Delivery</span>
                 </div>
               </div>
 
               <div className="flex justify-between items-end mb-16">
                 <div className="flex flex-col">
-                    <span className="text-[10px] font-black uppercase tracking-[0.3em] text-foreground/30 dark:text-white/30 mb-2 transition-colors duration-500">Total Essence</span>
+                    <span className="text-[10px] font-black uppercase tracking-[0.3em] text-foreground/30 dark:text-white/30 mb-2 transition-colors duration-500">Order Total</span>
                     <span className="text-5xl font-black italic tracking-tighter transition-colors duration-500">₹{total}</span>
                 </div>
               </div>
@@ -180,16 +180,16 @@ export default function CartPage() {
                 <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center text-primary">
                     <Tag className="w-5 h-5" />
                 </div>
-                <h4 className="text-[10px] font-black uppercase tracking-[0.3em]">Unlock Privilege</h4>
+                <h4 className="text-[10px] font-black uppercase tracking-[0.3em]">Promo Code</h4>
               </div>
               <div className="flex gap-4">
                 <input 
                   type="text" 
-                  placeholder="CODE_ELITE"
+                  placeholder="CODE_GIFT"
                   className="flex-1 bg-accent/20 dark:bg-black/40 border border-transparent focus:border-primary/30 rounded-2xl px-6 py-4 text-xs font-black uppercase tracking-widest placeholder:text-foreground/20 focus:outline-none transition-all"
                 />
                 <button className="bg-foreground text-background font-black px-8 py-4 rounded-2xl hover:bg-primary hover:text-white transition-all text-[10px] uppercase tracking-widest">
-                  Reveal
+                  Apply
                 </button>
               </div>
             </div>
@@ -199,13 +199,13 @@ export default function CartPage() {
                 <div className="w-16 h-16 bg-accent/20 dark:bg-white/5 rounded-[1.5rem] flex items-center justify-center text-foreground/10 group-hover:text-primary transition-all duration-700">
                     <ShieldCheck className="w-8 h-8" />
                 </div>
-                <span className="text-[9px] font-black uppercase tracking-[0.3em] text-foreground/40 leading-relaxed italic">Vault Encrypted <br /> Transactions</span>
+                <span className="text-[9px] font-black uppercase tracking-[0.3em] text-foreground/40 leading-relaxed italic">Secure Payments</span>
               </div>
               <div className="flex flex-col items-center text-center gap-4 group">
                 <div className="w-16 h-16 bg-accent/20 dark:bg-white/5 rounded-[1.5rem] flex items-center justify-center text-foreground/10 group-hover:text-primary transition-all duration-700">
                     <Truck className="w-8 h-8" />
                 </div>
-                <span className="text-[9px] font-black uppercase tracking-[0.3em] text-foreground/40 leading-relaxed italic">Priority Astral <br /> Dispatch</span>
+                <span className="text-[9px] font-black uppercase tracking-[0.3em] text-foreground/40 leading-relaxed italic">Express Delivery</span>
               </div>
             </div>
           </div>

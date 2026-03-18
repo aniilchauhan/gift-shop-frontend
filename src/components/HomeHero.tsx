@@ -9,24 +9,24 @@ import { cn } from "@/lib/utils";
 const banners = [
   { 
     id: 1, 
-    title: "Celestial \nArchives.", 
-    subtitle: "Orchestrate an unforgettable moment with our most precious gems and curated neural artifacts.", 
+    title: "Premium \nCollections.", 
+    subtitle: "Discover our most precious gems and handcrafted gifts for your loved ones.", 
     image: "/hero/celestial.png", 
-    badge: "PROTOCOL 01" 
+    badge: "COLLECTION 01" 
   },
   { 
     id: 2, 
-    title: "Personalized \nAlchemy.", 
-    subtitle: "Turn ordinary moments into gold with artifacts that speak your unique neural language.", 
+    title: "Personalized \nGifts.", 
+    subtitle: "Turn ordinary moments into memories with gifts that speak your heart.", 
     image: "/hero/alchemy.png", 
-    badge: "NEW MANIFESTATION" 
+    badge: "NEW ARRIVALS" 
   },
   { 
     id: 3, 
-    title: "Luxurious \nCurations.", 
-    subtitle: "The definitive indulgence for the entity who deserves the entire known universe.", 
+    title: "Luxury \nHampers.", 
+    subtitle: "The ultimate indulgence for someone who deserves the best of everything.", 
     image: "/hero/curations.png", 
-    badge: "ELITE PICK" 
+    badge: "BEST SELLER" 
   },
 ];
 
@@ -112,11 +112,11 @@ export default function HomeHero() {
                 className="flex flex-wrap gap-8 pt-6"
               >
                 <button className="bg-primary hover:bg-white hover:text-black text-white font-black px-14 py-7 rounded-[1.5rem] shadow-2xl shadow-primary/40 flex items-center gap-4 group transition-all duration-700 active:scale-95 text-[10px] uppercase tracking-[0.4em]">
-                  View Manifest
+                  Shop Now
                   <ArrowRight className="w-5 h-5 group-hover:translate-x-2 transition-transform duration-500" />
                 </button>
                 <button className="bg-white/5 hover:bg-white text-white hover:text-black backdrop-blur-3xl border border-white/10 font-black px-14 py-7 rounded-[1.5rem] transition-all duration-700 active:scale-95 text-[10px] uppercase tracking-[0.4em]">
-                  The Protocol
+                  View More
                 </button>
               </motion.div>
             </div>
@@ -127,10 +127,10 @@ export default function HomeHero() {
       {/* Cinematic Overlays */}
       <div className="absolute top-0 right-0 p-12 hidden md:block opacity-20">
           <div className="text-right">
-              <span className="text-[10px] font-black uppercase tracking-[0.4em] text-white">System Status</span>
+              <span className="text-[10px] font-black uppercase tracking-[0.4em] text-white">Live Support</span>
               <div className="flex items-center gap-2 justify-end mt-2">
                   <span className="w-1.5 h-1.5 bg-green-500 rounded-full animate-ping" />
-                  <span className="text-[9px] font-black uppercase tracking-widest text-green-500">Live Grid</span>
+                  <span className="text-[9px] font-black uppercase tracking-widest text-green-500">Online</span>
               </div>
           </div>
       </div>

@@ -151,7 +151,7 @@ export default function ProductDetailsPage() {
               <div className="h-6 w-[1px] bg-border/20 hidden sm:block" />
               <div className="flex items-center gap-2 text-green-500 text-[10px] font-black uppercase tracking-widest">
                 <CheckCircle2 className="w-4 h-4" />
-                In Stock & Finalized
+                Ready to ship
               </div>
             </div>
 
@@ -168,11 +168,11 @@ export default function ProductDetailsPage() {
                   </span>
                 )}
               </div>
-              <p className="text-[10px] text-foreground/30 font-black uppercase tracking-[0.2em] mb-12 italic">Inclusive of all taxes & priority shipping</p>
+              <p className="text-[10px] text-foreground/30 font-black uppercase tracking-[0.2em] mb-12 italic">Includes all taxes and shipping</p>
 
               {/* Quantity */}
               <div className="space-y-4 mb-12">
-                <label className="text-[10px] font-black uppercase tracking-widest text-foreground/40 ml-4">Curate Quantity</label>
+                <label className="text-[10px] font-black uppercase tracking-widest text-foreground/40 ml-4">Quantity</label>
                 <div className="flex items-center gap-6 bg-accent/20 dark:bg-black/40 rounded-[2rem] w-fit p-2 border border-white/10 shadow-inner">
                   <button 
                     onClick={() => setQuantity(Math.max(1, quantity - 1))}
@@ -197,7 +197,7 @@ export default function ProductDetailsPage() {
                     className="bg-primary hover:bg-foreground text-white font-black py-7 rounded-[2.5rem] shadow-2xl shadow-primary/30 flex items-center justify-center gap-3 transition-all duration-500 active:scale-95 text-[10px] uppercase tracking-widest"
                 >
                   <ShoppingBag className="w-5 h-5 shadow-2xl" />
-                  Add to Bag
+                  Add to Cart
                 </button>
                 <button className="bg-foreground text-background font-black py-7 rounded-[2.5rem] shadow-2xl flex items-center justify-center gap-3 active:scale-95 transition-all duration-500 hover:bg-primary hover:text-white text-[10px] uppercase tracking-widest">
                   <Zap className="w-5 h-5" />
@@ -210,13 +210,13 @@ export default function ProductDetailsPage() {
             <div className="space-y-10 mb-20 lg:mb-32">
               <div className="flex items-center gap-4 text-[10px] font-black uppercase tracking-[0.4em] text-primary/40">
                 <Terminal className="w-5 h-5 text-primary" />
-                Elite Manifest Protocol
+                Special Offers
               </div>
               <div className="grid gap-6">
                 {[
-                  { icon: Zap, text: "ORACLE20: Instant 20% flat reduction on this artifact", color: "text-primary" },
-                  { icon: ShieldCheck, text: "Nexus Guard: Priority fulfillment and insurance included", color: "text-blue-500" },
-                  { icon: Fingerprint, text: "Neural Sync: Legacy points awarded upon acquisition", color: "text-green-500" }
+                   { icon: Zap, text: "GIFT20: Use code for 20% discount on this product", color: "text-primary" },
+                   { icon: ShieldCheck, text: "Safe Shipping: Insured and tracked shipping included", color: "text-blue-500" },
+                   { icon: Fingerprint, text: "Reward Points: Earn points on every purchase", color: "text-green-500" }
                 ].map((offer, i) => (
                   <div key={i} className="flex items-center gap-6 p-8 bg-accent/20 dark:bg-white/5 rounded-[2.5rem] border border-border/10 dark:border-white/5 group transition-all duration-700 hover:border-primary/30 hover:bg-accent dark:hover:bg-white/10">
                     <div className={cn("w-12 h-12 rounded-2xl bg-accent/30 dark:bg-white/5 flex items-center justify-center group-hover:scale-110 transition-transform shadow-2xl", offer.color)}>
@@ -231,8 +231,8 @@ export default function ProductDetailsPage() {
             {/* Neural Features */}
             <div className="grid grid-cols-2 gap-8 mb-24 lg:mb-32">
               {[
-                { icon: Truck, title: "Transit", value: "Global Node Delivery" },
-                { icon: ShieldCheck, title: "Security", value: "Identity Masked" },
+                { icon: Truck, title: "Shipping", value: "Global Delivery" },
+                { icon: ShieldCheck, title: "Safe Payments", value: "Secure Data" },
               ].map((feature, i) => (
                 <div key={i} className="p-8 border border-border/10 dark:border-white/5 rounded-[3rem] flex flex-col gap-6 group hover:border-primary/20 transition-all duration-700 shadow-2xl hover:bg-accent/40 dark:hover:bg-white/5">
                   <div className="w-16 h-16 bg-accent/20 dark:bg-white/5 rounded-[1.5rem] flex items-center justify-center text-primary group-hover:rotate-12 transition-transform shadow-2xl">
@@ -249,9 +249,9 @@ export default function ProductDetailsPage() {
             {/* Narrative / Context */}
             <div className="space-y-12">
               <div className="flex flex-col gap-4">
-                  <span className="text-[10px] font-black uppercase tracking-[0.5em] text-primary">Manifest Details</span>
+                  <span className="text-[10px] font-black uppercase tracking-[0.5em] text-primary">Details</span>
                   <h4 className="text-5xl font-playfair font-black text-foreground italic tracking-tighter leading-none transition-colors duration-500">
-                    The <span className="not-italic opacity-20 transition-opacity">Narrative.</span>
+                    About <span className="not-italic opacity-20 transition-opacity">Product.</span>
                   </h4>
               </div>
               <p className="text-foreground/40 leading-[2] text-xl font-medium italic max-w-2xl transition-colors duration-500">
@@ -263,10 +263,10 @@ export default function ProductDetailsPage() {
                 <div className="relative z-10">
                     <div className="flex items-center gap-6 mb-8 text-blue-500/40">
                         <Terminal className="w-8 h-8" />
-                        <span className="font-black uppercase tracking-[0.5em] text-[10px]">Artisanal Protocol</span>
+                        <span className="font-black uppercase tracking-[0.5em] text-[10px]">Gifting</span>
                     </div>
                     <p className="text-blue-900/40 dark:text-blue-200/50 text-xl font-black italic leading-[1.8] tracking-tight transition-colors duration-500">
-                        "Unboxing is an initiation. Pair this relic with a calligraphic manifest and our signature midnight transit for final fulfillment."
+                        "Gift wrapping and personalized notes available at checkout for the perfect presentation."
                     </p>
                 </div>
               </div>
@@ -280,22 +280,22 @@ export default function ProductDetailsPage() {
             <div className="max-w-2xl">
               <div className="inline-flex items-center gap-4 text-primary font-black text-[10px] uppercase tracking-[0.5em] mb-6">
                   <Zap className="w-5 h-5" />
-                  Eternal Grid
+                  Recommended
               </div>
               <h2 className="text-6xl md:text-8xl font-playfair font-black text-foreground italic tracking-tighter leading-none">
-                  Resonant <span className="not-italic opacity-20 text-primary">Artifacts.</span>
+                  More <span className="not-italic opacity-20 text-primary">Gifts.</span>
               </h2>
             </div>
             <button 
                 onClick={() => router.push("/shop")}
                 className="group flex items-center gap-6 text-[10px] font-black uppercase tracking-[0.4em] text-foreground/40 hover:text-primary transition-all pb-4 border-b border-white/10 hover:border-primary"
             >
-                View Collective
+                See All
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-3 transition-transform duration-500" />
             </button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
             {MOCK_PRODUCTS.slice(0, 4).map((p: Product) => (
               <ProductCard key={p._id} product={p} />
             ))}

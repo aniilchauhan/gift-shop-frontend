@@ -32,16 +32,16 @@ export default function WishlistPage() {
           <div className="absolute inset-0 border-2 border-dashed border-foreground/5 rounded-[3rem] animate-spin-slow" />
         </div>
         <h1 className="text-5xl md:text-7xl font-playfair font-black italic tracking-tighter mb-6 text-center leading-none">
-            Archive <span className="not-italic opacity-20 text-primary">Dormant.</span>
+            Wishlist <span className="not-italic opacity-20 text-primary">Empty.</span>
         </h1>
         <p className="text-foreground/40 mb-12 text-center max-w-sm font-medium italic">
-          No artifacts detected in your neural repository. Seek and secure treasures from the global collective.
+          Your wishlist is empty. Explore our collection and add your favorite items here.
         </p>
         <Link 
           href="/shop"
           className="bg-primary hover:bg-foreground hover:text-background text-white font-black px-16 py-8 rounded-[2.5rem] shadow-2xl shadow-primary/40 transition-all active:scale-95 text-[10px] uppercase tracking-[0.4em]"
         >
-          Seek Treasures
+          Explore Shop
         </Link>
       </div>
     );
@@ -54,28 +54,28 @@ export default function WishlistPage() {
           <div>
             <div className="inline-flex items-center gap-2 text-primary font-black text-[10px] uppercase tracking-[0.4em] mb-4">
                 <Terminal className="w-4 h-4" />
-                Curated Repository
+                My Wishlist
             </div>
             <h1 className="text-6xl md:text-8xl font-playfair font-black tracking-tighter italic leading-none">
-                Artifact <span className="not-italic text-primary">Vault.</span>
+                Saved <span className="not-italic text-primary">Items.</span>
             </h1>
           </div>
           <div className="flex items-center gap-8">
             <div className="text-right hidden md:block">
-                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-foreground/30">Total Manifests</span>
-                <p className="font-playfair font-black italic text-2xl tracking-tight leading-none text-primary">{wishlist.length} Secure</p>
+                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-foreground/30">Total Items</span>
+                <p className="font-playfair font-black italic text-2xl tracking-tight leading-none text-primary">{wishlist.length} Saved Paginated Items</p>
             </div>
             <button 
                 onClick={clearWishlist}
                 className="bg-accent/10 hover:bg-red-500 hover:text-white border border-white/5 p-6 rounded-3xl transition-all group"
-                title="Wipe Repository"
+                title="Clear All"
             >
                 <Trash2 className="w-6 h-6 text-foreground/40 group-hover:text-white transition-colors" />
             </button>
           </div>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-12">
           <AnimatePresence initial={false} mode="popLayout">
             {wishlist.map((product, idx) => (
               <motion.div
@@ -88,9 +88,9 @@ export default function WishlistPage() {
                 className="group relative"
               >
                 {/* Cinematic Card Substrate */}
-                <div className="bg-white dark:bg-white/5 rounded-[3rem] overflow-hidden border border-white/10 shadow-2xl transition-all duration-700 group-hover:-translate-y-4 group-hover:shadow-primary/20">
+                <div className="bg-white dark:bg-white/5 rounded-[1.5rem] overflow-hidden border border-white/10 shadow-2xl transition-all duration-700 group-hover:-translate-y-2 group-hover:shadow-primary/20">
                     {/* Visual Layer */}
-                    <div className="relative aspect-[4/5] overflow-hidden bg-accent/20">
+                    <div className="relative aspect-square overflow-hidden bg-accent/20">
                         <Image 
                         src={product.imageUrl} 
                         alt={product.name}
@@ -101,47 +101,47 @@ export default function WishlistPage() {
                         
                         <button 
                         onClick={() => removeFromWishlist(product._id)}
-                        className="absolute top-6 right-6 w-14 h-14 rounded-2xl bg-black/60 backdrop-blur-xl flex items-center justify-center text-red-500 hover:bg-red-500 hover:text-white transition-all shadow-2xl border border-white/10 hover:scale-110 active:scale-90"
+                        className="absolute top-4 right-4 w-10 h-10 rounded-xl bg-black/60 backdrop-blur-xl flex items-center justify-center text-red-500 hover:bg-red-500 hover:text-white transition-all shadow-2xl border border-white/10 hover:scale-110 active:scale-90"
                         >
-                        <Trash2 className="w-6 h-6" />
+                        <Trash2 className="w-5 h-5" />
                         </button>
 
-                        <div className="absolute bottom-8 left-8 right-8 translate-y-20 group-hover:translate-y-0 transition-transform duration-700 opacity-0 group-hover:opacity-100">
+                        <div className="absolute bottom-4 left-4 right-4 translate-y-20 group-hover:translate-y-0 transition-transform duration-700 opacity-0 group-hover:opacity-100">
                             <button 
                                 onClick={() => addToCart(product)}
-                                className="w-full bg-primary text-white font-black py-5 rounded-[1.5rem] shadow-2xl transition-all active:scale-95 text-[9px] uppercase tracking-[0.3em] flex items-center justify-center gap-3"
+                                className="w-full bg-primary text-white font-black py-3 rounded-xl shadow-2xl transition-all active:scale-95 text-[8px] uppercase tracking-[0.2em] flex items-center justify-center gap-2"
                             >
-                                <ShoppingBag className="w-3.5 h-3.5" />
-                                Manifest to Cart
+                                <ShoppingBag className="w-3 h-3" />
+                                Add to Cart
                             </button>
                         </div>
                     </div>
 
                     {/* Metadata Layer */}
-                    <div className="p-10 border-t border-white/5">
-                        <div className="flex items-center justify-between mb-4">
-                            <span className="text-[10px] font-black text-primary uppercase tracking-[0.4em]">
-                                PROTOCOL: {product.category.substring(0, 3)}
+                    <div className="p-4 border-t border-white/5">
+                        <div className="flex items-center justify-between mb-2">
+                            <span className="text-[8px] font-black text-primary uppercase tracking-[0.2em]">
+                                Category: {product.category.substring(0, 5)}
                             </span>
                             <div className="flex items-center gap-1.5">
                                 <span className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse" />
-                                <span className="text-[9px] font-black text-foreground/40 uppercase tracking-widest leading-none">In Logic</span>
+                                <span className="text-[9px] font-black text-foreground/40 uppercase tracking-widest leading-none">In Stock</span>
                             </div>
                         </div>
-                        <h3 className="font-playfair text-2xl font-black italic tracking-tighter text-foreground mb-6 line-clamp-1 group-hover:text-primary transition-colors">
+                        <h3 className="font-playfair text-lg font-black italic tracking-tighter text-foreground mb-3 line-clamp-1 group-hover:text-primary transition-colors">
                         {product.name}
                         </h3>
                         
                         <div className="flex items-end justify-between">
                             <div className="flex flex-col">
-                                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-foreground/20 leading-none mb-1">Exchange Value</span>
-                                <span className="text-3xl font-black italic text-foreground tracking-tighter leading-none transition-all group-hover:scale-110 origin-left">₹{product.price}</span>
+                                <span className="text-[8px] font-black uppercase tracking-[0.2em] text-foreground/20 leading-none mb-1">Price</span>
+                                <span className="text-xl font-black italic text-foreground tracking-tighter leading-none transition-all group-hover:scale-105 origin-left">₹{product.price}</span>
                             </div>
                             <Link 
                                 href={`/product/${product._id}`}
-                                className="w-12 h-12 rounded-2xl bg-accent/20 hover:bg-primary/20 flex items-center justify-center transition-all group/link"
+                                className="w-10 h-10 rounded-xl bg-accent/20 hover:bg-primary/20 flex items-center justify-center transition-all group/link"
                             >
-                                <ArrowRight className="w-5 h-5 text-foreground/40 group-hover/link:text-primary transition-all group-hover/link:translate-x-1" />
+                                <ArrowRight className="w-4 h-4 text-foreground/40 group-hover/link:text-primary transition-all group-hover/link:translate-x-0.5" />
                             </Link>
                         </div>
                     </div>
@@ -158,24 +158,24 @@ export default function WishlistPage() {
                 <div className="max-w-xl">
                     <div className="inline-flex items-center gap-4 bg-accent/20 dark:bg-white/5 px-6 py-3 rounded-full text-[10px] font-black uppercase tracking-[0.4em] mb-10 border border-border/10 dark:border-white/10 text-primary">
                         <Share2 className="w-4 h-4" />
-                        Broadcast Repository
+                        Share Wishlist
                     </div>
-                    <h2 className="text-6xl md:text-7xl font-playfair font-black italic tracking-tighter mb-8 leading-none text-foreground transition-colors duration-500">Neural <span className="not-italic text-primary">Sync.</span></h2>
-                    <p className="text-foreground/40 dark:text-white/40 text-lg font-medium italic mb-0 leading-relaxed transition-colors duration-500">Broadcast your curated artifact selection to external networks. Facilitate seamless acquisition for peer-to-peer gifts.</p>
+                    <h2 className="text-6xl md:text-7xl font-playfair font-black italic tracking-tighter mb-8 leading-none text-foreground transition-colors duration-500">Share <span className="not-italic text-primary">List.</span></h2>
+                    <p className="text-foreground/40 dark:text-white/40 text-lg font-medium italic mb-0 leading-relaxed transition-colors duration-500">Share your saved items with friends and family to make gifting easier.</p>
                 </div>
                 <div className="flex flex-col gap-6">
                     <button className="bg-foreground text-background hover:bg-primary hover:text-white font-black px-16 py-8 rounded-[2.5rem] transition-all shadow-2xl active:scale-95 flex items-center justify-center gap-6 text-[10px] uppercase tracking-[0.4em] group">
-                        Generate Access Link
+                        Get Link
                         <Zap className="w-5 h-5 group-hover:animate-pulse" />
                     </button>
                     <div className="flex items-center justify-center gap-6 text-foreground/20">
                         <div className="flex items-center gap-2 text-[8px] font-black uppercase tracking-[0.3em]">
                             <ShieldCheck className="w-3 h-3" />
-                            Encrypted Stream
+                            Secure
                         </div>
                         <div className="flex items-center gap-2 text-[8px] font-black uppercase tracking-[0.3em]">
                             <Fingerprint className="w-3 h-3" />
-                            Identity Masked
+                            Private
                         </div>
                     </div>
                 </div>

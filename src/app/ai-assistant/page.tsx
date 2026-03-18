@@ -37,7 +37,7 @@ export default function AIAssistantPage() {
   const [messages, setMessages] = useState<Message[]>([
     {
       id: "1",
-      text: "Initialize Gift Assistant System... Status: Active. Welcome to the Luxury Circle. Tell me who you're shopping for, and I will mathematically determine the perfect gesture.",
+      text: "Hi! I am your AI Gift Assistant. Tell me who you are shopping for, and I will help you find the perfect gift.",
       isUser: false,
     },
   ]);
@@ -66,7 +66,7 @@ export default function AIAssistantPage() {
       const res = await apiClient.post("assistant/chat", { message: input });
       const aiResponse: Message = {
         id: (Date.now() + 1).toString(),
-        text: res.data.reply || "Based on your description, I have decoded the perfect curation for this moment.",
+        text: res.data.reply || "Based on your description, here are my top recommendations for you.",
         isUser: false,
         products: res.data.recommendedProducts || [],
       };
@@ -75,7 +75,7 @@ export default function AIAssistantPage() {
        setTimeout(() => {
         const aiResponse: Message = {
             id: (Date.now() + 1).toString(),
-            text: "Occasion Decoded. I've pinpointed these high-vibrational gifts that align with your intent. Observe the selection below:",
+            text: "Great choice! Based on what you told me, here are some gifts they will love:",
             isUser: false,
             products: [
                 {
@@ -83,20 +83,20 @@ export default function AIAssistantPage() {
                     name: 'Sumptuous Indulgence Hamper',
                     price: 2499,
                     imageUrl: 'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=800&q=80',
-                    badge: 'AI Curated',
+                    badge: 'AI Pick',
                     category: 'Luxe',
                     stock: 50,
-                    description: 'A mathematical balance of flavor and aesthetics.'
+                    description: 'A perfect blend of taste and style.'
                 },
                 {
                     _id: 'p2',
                     name: 'Everlasting Rose Box',
                     price: 1899,
                     imageUrl: 'https://images.unsplash.com/photo-1549462184-b09ad0a4460c?w=800&q=80',
-                    badge: 'Premium Pick',
+                    badge: 'Premium',
                     category: 'Essentials',
                     stock: 30,
-                    description: 'An immortal symbol of luxury and intent.'
+                    description: 'A beautiful and lasting gift.'
                 }
             ],
           };
@@ -123,17 +123,17 @@ export default function AIAssistantPage() {
                 <div>
                     <div className="inline-flex items-center gap-2 text-primary font-black text-[10px] uppercase tracking-[0.4em] mb-2">
                         <Terminal className="w-3.5 h-3.5" />
-                        System Status: Operational
+                        AI Assistant Active
                     </div>
                     <h1 className="text-4xl md:text-5xl font-playfair font-black tracking-tighter italic leading-none">
-                        Gift <span className="not-italic text-primary">Oracle.</span>
+                        Gift <span className="not-italic text-primary">Finder.</span>
                     </h1>
                 </div>
             </div>
             <div className="flex items-center gap-8 bg-accent/10 dark:bg-white/5 px-8 py-4 rounded-[2rem] border border-white/5 backdrop-blur-xl">
                 <div className="flex flex-col text-right">
                     <span className="text-[10px] font-black uppercase tracking-widest text-foreground/40">Powered By</span>
-                    <span className="text-xs font-black text-primary italic">Neural Gifting V4</span>
+                    <span className="text-xs font-black text-primary italic">Smart Gifting</span>
                 </div>
                 <div className="w-12 h-12 bg-primary/20 rounded-2xl flex items-center justify-center text-primary shadow-inner">
                     <BrainCircuit className="w-6 h-6 animate-float" />
@@ -211,7 +211,7 @@ export default function AIAssistantPage() {
                                 <span className="w-2 h-2 bg-primary rounded-full animate-bounce [animation-delay:-0.15s]" />
                                 <span className="w-2 h-2 bg-primary rounded-full animate-bounce" />
                             </div>
-                            <span className="text-[10px] font-black uppercase tracking-[0.4em] text-white/20 italic">Mathematical Analysis in Progress...</span>
+                            <span className="text-[10px] font-black uppercase tracking-[0.4em] text-white/20 italic">Finding the perfect gifts...</span>
                         </div>
                     </motion.div>
                 )}
@@ -227,7 +227,7 @@ export default function AIAssistantPage() {
                         </div>
                         <input 
                             type="text" 
-                            placeholder="Input Desires (e.g. A legacy gift for my mentor who values stoicism)"
+                            placeholder="Type here (e.g. A birthday gift for my sister who loves coffee)"
                             className="flex-1 bg-transparent border-none focus:outline-none py-5 text-white font-bold placeholder:text-white/20 text-sm tracking-wide"
                             value={input}
                             onChange={(e) => setInput(e.target.value)}
@@ -245,11 +245,11 @@ export default function AIAssistantPage() {
                 <div className="flex justify-center gap-10 mt-8">
                     <p className="text-[9px] font-black uppercase tracking-[0.4em] text-white/20 flex items-center gap-2">
                         <Zap className="w-3.5 h-3.5 text-primary" />
-                        QUANTUM SUGGESTION ENGINE
+                        PERSONALIZED SUGGESTIONS
                     </p>
                     <p className="text-[9px] font-black uppercase tracking-[0.4em] text-white/20 flex items-center gap-2">
                         <Gift className="w-3.5 h-3.5 text-white/40" />
-                        PRIORITY VAULT ACCESS
+                        EXPRESS CHECKOUT
                     </p>
                 </div>
             </div>

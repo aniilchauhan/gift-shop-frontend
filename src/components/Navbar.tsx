@@ -41,10 +41,10 @@ export default function Navbar() {
   }, []);
 
   const navLinks = [
-    { name: "Archive", href: "/shop" },
-    { name: "GenZ", href: "/shop?store=GenZ" },
-    { name: "Luxe", href: "/shop?store=Luxe" },
-    { name: "AI Oracle", href: "/ai-assistant", icon: <Sparkles className="w-3.5 h-3.5 text-primary animate-pulse" /> },
+    { name: "Shop", href: "/shop" },
+    { name: "Trending", href: "/shop?store=GenZ" },
+    { name: "Luxury", href: "/shop?store=Luxe" },
+    { name: "AI Assistant", href: "/ai-assistant", icon: <Sparkles className="w-3.5 h-3.5 text-primary animate-pulse" /> },
   ];
 
   return (
@@ -87,9 +87,9 @@ export default function Navbar() {
               {link.icon}
               <span className="relative z-10">{link.name}</span>
               <span className="absolute bottom-0 left-0 w-0 h-[3px] bg-primary group-hover:w-full transition-all duration-700 ease-out rounded-full shadow-[0_0_12px_rgba(var(--primary-rgb),0.5)]"></span>
-              {link.name === "AI Oracle" && (
+              {link.name === "AI Assistant" && (
                 <div className="absolute -top-3 -right-6 px-1.5 py-0.5 bg-primary/20 rounded-full border border-primary/30">
-                    <span className="text-[7px] font-black text-primary">LIVE</span>
+                    <span className="text-[7px] font-black text-primary">NEW</span>
                 </div>
               )}
             </Link>
@@ -102,7 +102,7 @@ export default function Navbar() {
             <Search className="w-4 h-4 text-foreground/60 group-focus-within:text-primary transition-colors duration-500" />
             <input 
               type="text" 
-              placeholder="Search Archives..." 
+              placeholder="Search Gifts..." 
               className="bg-transparent border-none focus:outline-none text-[10px] font-black uppercase tracking-widest px-4 w-48 placeholder:text-foreground/60 text-foreground transition-all duration-500"
             />
           </div>
@@ -163,7 +163,7 @@ export default function Navbar() {
                 <Search className="w-6 h-6 text-white/20" />
                 <input 
                   type="text" 
-                  placeholder="Query Archives..." 
+                  placeholder="Search and find..." 
                   className="bg-transparent border-none focus:outline-none text-xs font-black uppercase tracking-widest px-6 flex-1 text-white"
                 />
               </div>
@@ -177,7 +177,7 @@ export default function Navbar() {
                     onClick={() => setIsMobileMenuOpen(false)}
                     >
                     <div className="flex flex-col">
-                        <span className="text-[8px] font-black uppercase tracking-[0.4em] text-primary/40 mb-1">Access Protocol</span>
+                        <span className="text-[8px] font-black uppercase tracking-[0.4em] text-primary/40 mb-1">Quick Access</span>
                         <span className="text-3xl font-playfair font-black italic text-white tracking-tighter group-active:text-primary transition-colors">{link.name}</span>
                     </div>
                     <div className="w-14 h-14 rounded-full bg-white/5 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500">
@@ -193,14 +193,14 @@ export default function Navbar() {
                     className="bg-white/5 text-white/40 text-center py-6 rounded-[2rem] font-black text-[10px] uppercase tracking-[0.3em] border border-white/5 hover:bg-white hover:text-black transition-all duration-500"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
-                    Authenticate
+                    Login
                   </Link>
                   <Link 
                     href="/register" 
                     className="bg-primary text-white text-center py-6 rounded-[2rem] font-black text-[10px] uppercase tracking-[0.3em] shadow-2xl shadow-primary/40 active:scale-95 transition-all"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
-                    Join Elite
+                    Register
                   </Link>
               </div>
             </div>

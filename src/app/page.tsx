@@ -132,20 +132,20 @@ export default function HomePage() {
           <div>
             <div className="inline-flex items-center gap-3 px-5 py-2.5 bg-accent/20 backdrop-blur-3xl text-primary border border-border/20 rounded-xl text-[9px] font-black uppercase tracking-[0.4em] mb-8">
               <Sparkles className="w-4 h-4" />
-              Intelligence Gifting
+              Smart Gift Finder
             </div>
             <h2 className="text-5xl md:text-7xl lg:text-[6vw] font-playfair font-black mb-6 leading-[0.85] tracking-tighter italic transition-colors duration-500">
-              Solve the <br />
-              <span className="not-italic text-primary">Gifting Puzzle.</span>
+              Find the <br />
+              <span className="not-italic text-primary">Unique Gift.</span>
             </h2>
             <p className="text-foreground/40 text-lg mb-10 max-w-sm leading-relaxed font-medium italic transition-colors duration-500">
-              Our AI Genius deciphers personalities to pinpoint the exact gesture they&apos;ll cherish forever.
+              Our AI Assistant helps you find the exact gifts they&apos;ll cherish forever.
             </p>
             <Link 
               href="/ai-assistant"
               className="inline-flex items-center gap-4 bg-primary text-white hover:bg-foreground hover:text-background font-black px-12 py-6 rounded-[2rem] transition-all duration-500 hover:scale-105 active:scale-95 group text-[10px] uppercase tracking-widest shadow-2xl shadow-primary/40"
             >
-              Initialize AI Assistant
+              Start AI Assistant
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
@@ -186,22 +186,22 @@ export default function HomePage() {
           <div className="max-w-xl">
             <div className="inline-flex items-center gap-2 text-primary font-black text-[10px] uppercase tracking-[0.3em] mb-4">
                 <Star className="w-4 h-4" />
-                Curated Spotlight
+                Featured Gifts
             </div>
             <h2 className="text-4xl md:text-6xl font-playfair font-black text-foreground italic transition-colors">
-                Trending <span className="not-italic text-primary">Masterpieces.</span>
+                Trending <span className="not-italic text-primary">Now.</span>
             </h2>
           </div>
           <Link 
             href="/shop" 
             className="group flex items-center gap-3 text-[10px] font-black uppercase tracking-[0.2em] text-foreground hover:text-primary transition-all pb-2 border-b-2 border-border hover:border-primary"
           >
-            Explore Full Boutique
+            Explore Full Shop
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {products.map((product) => (
             <ProductCard key={product._id} product={product} />
           ))}
@@ -214,14 +214,14 @@ export default function HomePage() {
           <div className="max-w-xl">
             <div className="inline-flex items-center gap-2 text-primary font-black text-[10px] uppercase tracking-[0.3em] mb-4">
                 <Crown className="w-4 h-4" />
-                The Exclusive Edit
+                Editor&apos;s Pick
             </div>
             <h2 className="text-4xl md:text-6xl font-playfair font-black text-foreground italic transition-colors">
-                For Her <span className="not-italic text-primary">Signature.</span>
+                The Women&apos;s <span className="not-italic text-primary">Edit.</span>
             </h2>
             <p className="mt-6 text-foreground/40 font-medium leading-relaxed">
-                Discover over 2,500+ curated manifestations. From artisanal jewelry to niche fragrances, 
-                every piece is a tribute to her excellence.
+                Discover over 2,500+ handpicked gifts. From luxury jewelry to premium fragrances, 
+                find the perfect gift for her.
             </p>
           </div>
           <Link 

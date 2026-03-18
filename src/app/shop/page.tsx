@@ -128,7 +128,7 @@ export default function ShopPage() {
             <div>
               <div className="inline-flex items-center gap-2 text-primary font-black text-[10px] uppercase tracking-[0.3em] mb-8">
                   <Award className="w-4 h-4" />
-                  Collection Tiers
+                  Our Stores
               </div>
               <div className="space-y-4">
                 {Object.keys(ALL_CATEGORIES).map((store) => (
@@ -160,7 +160,7 @@ export default function ShopPage() {
             <div>
               <div className="inline-flex items-center gap-2 text-foreground/20 font-black text-[10px] uppercase tracking-[0.3em] mb-8">
                   <Filter className="w-4 h-4" />
-                  Signature Categories
+                  Browse Categories
               </div>
               <div className="space-y-2">
                 {ALL_CATEGORIES[activeStore].map((cat) => (
@@ -184,10 +184,10 @@ export default function ShopPage() {
             <div className="p-10 bg-card rounded-[3rem] border border-border/10 relative overflow-hidden group shadow-2xl transition-colors duration-500">
                 <div className="absolute top-0 right-0 w-32 h-32 bg-primary/20 blur-[60px] rounded-full -mr-16 -mt-16 group-hover:bg-primary/40 transition-all duration-700" />
                 <Terminal className="w-10 h-10 text-primary mb-8 animate-float shadow-[0_0_15px_rgba(var(--primary-rgb),0.5)]" />
-                <h4 className="font-playfair text-3xl font-black italic text-foreground mb-6 leading-tight transition-colors duration-500">Neural <br /> Oracle.</h4>
-                <p className="text-[10px] text-foreground/30 font-black uppercase tracking-[0.4em] mb-10 leading-relaxed transition-colors duration-500">Let artificial intuition curate your next manifestation.</p>
+                <h4 className="font-playfair text-3xl font-black italic text-foreground mb-6 leading-tight transition-colors duration-500">AI <br /> Assistant.</h4>
+                <p className="text-[10px] text-foreground/30 font-black uppercase tracking-[0.4em] mb-10 leading-relaxed transition-colors duration-500">Let our AI help you find the perfect gift choice.</p>
                 <button className="text-[10px] font-black uppercase text-primary tracking-[0.5em] flex items-center gap-4 hover:gap-8 transition-all group/btn">
-                    Sync Oracle <ArrowRight className="w-5 h-5 group-hover/btn:translate-x-2 transition-transform" />
+                    Get Started <ArrowRight className="w-5 h-5 group-hover/btn:translate-x-2 transition-transform" />
                 </button>
             </div>
           </div>
@@ -258,7 +258,7 @@ export default function ShopPage() {
             </div>
 
             {/* Product Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-16">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-12">
               <AnimatePresence mode="popLayout" initial={false}>
                   {filteredProducts.map((p, idx) => (
                       <ProductCard key={p._id} product={p} />
@@ -289,7 +289,7 @@ export default function ShopPage() {
             {loading && (
                 <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-12">
                   {[1,2,3,4,5,6].map(i => (
-                      <div key={i} className="aspect-[4/5] bg-accent/20 rounded-[3rem] animate-pulse" />
+                      <div key={i} className="aspect-square bg-accent/20 rounded-2xl animate-pulse" />
                   ))}
                 </div>
             )}
