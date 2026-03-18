@@ -41,7 +41,7 @@ export default function HomeHero() {
   }, []);
 
   return (
-    <div className="relative w-full h-[60vh] md:h-[70vh] min-h-[500px] max-h-[800px] overflow-hidden bg-background rounded-[3rem] md:rounded-[4rem] shadow-[0_50px_100px_-20px_rgba(0,0,0,0.5)] border border-white/5 transition-colors duration-500">
+    <div className="relative w-full h-[70vh] md:h-[82vh] min-h-[600px] max-h-[900px] overflow-hidden bg-background rounded-[3rem] md:rounded-[4rem] shadow-[0_50px_100px_-20px_rgba(0,0,0,0.5)] border border-white/5 transition-colors duration-500">
 
       <AnimatePresence mode="wait">
         <motion.div
@@ -70,8 +70,8 @@ export default function HomeHero() {
           <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black to-transparent opacity-80" />
           
-          <div className="absolute inset-0 flex flex-col justify-end p-10 md:p-16 lg:p-24 pt-6 md:pt-8 max-w-6xl">
-            <div className="space-y-6">
+          <div className="absolute inset-0 flex flex-col justify-end p-10 md:p-16 lg:p-24 pt-16 md:pt-20 max-w-6xl">
+            <div className="space-y-10">
 
               <motion.div
                 initial={{ x: -40, opacity: 0 }}
@@ -111,11 +111,11 @@ export default function HomeHero() {
                 transition={{ delay: 1.2 }}
                 className="flex flex-wrap gap-8 pt-6"
               >
-                <button className="bg-primary hover:bg-white hover:text-black text-white font-black px-10 py-5 rounded-[1.5rem] shadow-2xl shadow-primary/40 flex items-center gap-4 group transition-all duration-700 active:scale-95 text-[10px] uppercase tracking-[0.4em]">
+                <button className="bg-primary hover:bg-white hover:text-black text-white font-black px-14 py-7 rounded-[1.5rem] shadow-2xl shadow-primary/40 flex items-center gap-4 group transition-all duration-700 active:scale-95 text-[10px] uppercase tracking-[0.4em]">
                   View Manifest
                   <ArrowRight className="w-5 h-5 group-hover:translate-x-2 transition-transform duration-500" />
                 </button>
-                <button className="bg-white/5 hover:bg-white text-white hover:text-black backdrop-blur-3xl border border-white/10 font-black px-10 py-5 rounded-[1.5rem] transition-all duration-700 active:scale-95 text-[10px] uppercase tracking-[0.4em]">
+                <button className="bg-white/5 hover:bg-white text-white hover:text-black backdrop-blur-3xl border border-white/10 font-black px-14 py-7 rounded-[1.5rem] transition-all duration-700 active:scale-95 text-[10px] uppercase tracking-[0.4em]">
                   The Protocol
                 </button>
               </motion.div>
