@@ -107,43 +107,43 @@ export default function AIAssistantPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background transition-colors duration-500 relative overflow-hidden flex flex-col pt-24 pb-12">
+    <div className="min-h-screen bg-background transition-colors duration-500 relative overflow-hidden flex flex-col pt-20 pb-12">
       {/* Decorative Cinematic Elements */}
       <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-primary/5 blur-[150px] rounded-full -mr-64 -mt-64 animate-pulse pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-primary/10 blur-[120px] rounded-full -ml-32 -mb-32 pointer-events-none" />
       <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-[0.03] pointer-events-none" />
 
-      <div className="max-w-6xl mx-auto w-full px-6 flex-1 flex flex-col">
-        {/* Superior Header */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-8 mb-12">
+      <div className="max-w-[1600px] mx-auto w-full px-4 md:px-10 flex-1 flex flex-col">
+        {/* Assistant Header */}
+        <div className="flex flex-col md:flex-row items-center justify-between gap-8 mb-4">
             <div className="flex items-center gap-6">
-                <Link href="/" className="w-14 h-14 bg-accent/20 dark:bg-white/5 border border-white/10 rounded-[1.5rem] flex items-center justify-center hover:bg-primary hover:text-white transition-all duration-500 shadow-xl group">
-                    <ArrowLeft className="w-6 h-6 group-hover:-translate-x-1 transition-transform" />
+                <Link href="/" className="w-12 h-12 bg-accent/20 rounded-2xl flex items-center justify-center hover:bg-primary hover:text-white transition-all duration-300 shadow-lg group">
+                    <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
                 </Link>
                 <div>
-                    <div className="inline-flex items-center gap-2 text-primary font-black text-[10px] uppercase tracking-[0.4em] mb-2">
+                    <div className="inline-flex items-center gap-2 text-primary font-black text-[10px] uppercase tracking-[0.3em] mb-2">
                         <Terminal className="w-3.5 h-3.5" />
-                        AI Assistant Active
+                        AI Assistant Online
                     </div>
                     <h1 className="text-4xl md:text-5xl font-playfair font-black tracking-tighter italic leading-none">
-                        Gift <span className="not-italic text-primary">Finder.</span>
+                        Gift <span className="not-italic text-primary">AI.</span>
                     </h1>
                 </div>
             </div>
-            <div className="flex items-center gap-8 bg-accent/10 dark:bg-white/5 px-8 py-4 rounded-[2rem] border border-white/5 backdrop-blur-xl">
+            <div className="flex items-center gap-6 bg-accent/20 px-6 py-3 rounded-2xl border border-border/10">
                 <div className="flex flex-col text-right">
-                    <span className="text-[10px] font-black uppercase tracking-widest text-foreground/40">Powered By</span>
-                    <span className="text-xs font-black text-primary italic">Smart Gifting</span>
+                    <span className="text-[9px] font-black uppercase tracking-widest text-foreground/40">Powered By</span>
+                    <span className="text-xs font-black text-primary italic">Expert Advice</span>
                 </div>
-                <div className="w-12 h-12 bg-primary/20 rounded-2xl flex items-center justify-center text-primary shadow-inner">
-                    <BrainCircuit className="w-6 h-6 animate-float" />
+                <div className="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center text-primary">
+                    <BrainCircuit className="w-5 h-5" />
                 </div>
             </div>
         </div>
 
-        {/* Cinematic Chat Interface */}
-        <div className="flex-1 bg-[#0f0f0f] rounded-[4rem] border border-white/10 shadow-2xl overflow-hidden relative flex flex-col">
-            <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-primary via-white to-primary opacity-20" />
+        {/* Chat Interface */}
+        <div className="flex-1 bg-card rounded-[3rem] border border-border/10 shadow-2xl overflow-hidden relative flex flex-col">
+            <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-primary via-primary/50 to-primary opacity-20" />
             
             {/* Scrollable Chat Area */}
             <div 
@@ -162,25 +162,24 @@ export default function AIAssistantPage() {
                             )}
                         >
                             <div className={cn(
-                                "w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-2xl transition-all duration-500",
+                                "w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 shadow-lg",
                                 msg.isUser 
-                                    ? "bg-white text-black" 
-                                    : "bg-primary border border-white/20 text-white"
+                                    ? "bg-primary text-white" 
+                                    : "bg-accent text-primary border border-primary/20"
                             )}>
-                                {msg.isUser ? <User className="w-6 h-6" /> : <Bot className="w-6 h-6" />}
+                                {msg.isUser ? <User className="w-5 h-5" /> : <Bot className="w-5 h-5" />}
                             </div>
 
                             <div className={cn(
-                                "max-w-[85%] md:max-w-[70%] space-y-8",
+                                "max-w-[85%] md:max-w-[70%] space-y-4",
                                 msg.isUser ? "text-right items-end" : ""
                             )}>
                                 <div className={cn(
-                                    "p-8 rounded-[2.5rem] text-sm md:text-base font-semibold leading-relaxed shadow-2xl relative",
+                                    "p-6 rounded-[2rem] text-sm md:text-base font-medium leading-relaxed shadow-sm relative",
                                     msg.isUser 
-                                        ? "bg-white text-black rounded-tr-none" 
-                                        : "bg-white/5 text-white/80 rounded-tl-none border border-white/10 backdrop-blur-2xl"
+                                        ? "bg-primary text-white rounded-tr-none" 
+                                        : "bg-accent/30 text-foreground/80 rounded-tl-none border border-border/10"
                                 )}>
-                                    <div className="absolute top-0 left-0 w-2 h-2 bg-primary rounded-full -ml-1 -mt-1 opacity-20" />
                                     {msg.text}
                                 </div>
                                 
@@ -202,33 +201,50 @@ export default function AIAssistantPage() {
                         animate={{ opacity: 1 }}
                         className="flex items-start gap-6"
                     >
-                        <div className="w-14 h-14 rounded-2xl bg-primary/20 flex items-center justify-center text-primary shadow-inner">
-                            <Bot className="w-6 h-6 animate-pulse" />
+                        <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary shadow-inner">
+                            <Bot className="w-5 h-5 animate-pulse" />
                         </div>
-                        <div className="bg-white/5 p-8 rounded-[2.5rem] rounded-tl-none border border-white/5 backdrop-blur-md flex items-center gap-6">
-                            <div className="flex gap-2">
-                                <span className="w-2 h-2 bg-primary rounded-full animate-bounce [animation-delay:-0.3s]" />
-                                <span className="w-2 h-2 bg-primary rounded-full animate-bounce [animation-delay:-0.15s]" />
-                                <span className="w-2 h-2 bg-primary rounded-full animate-bounce" />
+                        <div className="bg-accent/20 p-6 rounded-[2rem] rounded-tl-none border border-border/10 flex items-center gap-4">
+                            <div className="flex gap-1.5">
+                                <span className="w-1.5 h-1.5 bg-primary rounded-full animate-bounce [animation-delay:-0.3s]" />
+                                <span className="w-1.5 h-1.5 bg-primary rounded-full animate-bounce [animation-delay:-0.15s]" />
+                                <span className="w-1.5 h-1.5 bg-primary rounded-full animate-bounce" />
                             </div>
-                            <span className="text-[10px] font-black uppercase tracking-[0.4em] text-white/20 italic">Finding the perfect gifts...</span>
+                            <span className="text-[9px] font-black uppercase tracking-[0.2em] text-foreground/40 italic">Finding gifts...</span>
                         </div>
                     </motion.div>
                 )}
             </div>
 
             {/* Input Overlay */}
-            <div className="absolute bottom-0 inset-x-0 p-8 md:p-12 bg-gradient-to-t from-[#0f0f0f] via-[#0f0f0f]/90 to-transparent">
-                <div className="max-w-4xl mx-auto relative group">
-                    <div className="absolute -inset-1 bg-gradient-to-r from-primary/30 via-white/10 to-primary/30 blur-2xl rounded-[3rem] opacity-0 group-focus-within:opacity-100 transition-opacity duration-1000" />
-                    <div className="relative flex items-center gap-4 bg-white/5 backdrop-blur-3xl p-3 rounded-[3rem] border border-white/10 focus-within:border-primary/40 focus-within:bg-white/10 transition-all duration-700 shadow-2xl shadow-black">
-                        <div className="hidden md:flex items-center gap-4 pl-8 text-white/20">
-                            <Terminal className="w-5 h-5" />
-                        </div>
+            <div className="absolute bottom-0 inset-x-0 p-6 md:p-10 bg-gradient-to-t from-card via-card/95 to-transparent">
+                <div className="max-w-4xl mx-auto space-y-6">
+                    {/* Quick Suggestions */}
+                    <div className="flex flex-wrap justify-center gap-2 mb-2">
+                        {[
+                            "Birthday gift for Mom",
+                            "Anniversary set for wife",
+                            "Luxury makeup for GenZ",
+                            "Premium watch for bestie",
+                            "Organic skincare hamper"
+                        ].map((suggestion) => (
+                            <button
+                                key={suggestion}
+                                onClick={() => {
+                                    setInput(suggestion);
+                                }}
+                                className="px-5 py-2.5 bg-accent/40 hover:bg-primary/20 hover:text-primary border border-border/10 rounded-full text-[10px] font-bold uppercase tracking-wider transition-all"
+                            >
+                                {suggestion}
+                            </button>
+                        ))}
+                    </div>
+
+                    <div className="relative group flex items-center gap-3 bg-background p-2.5 rounded-[2.5rem] border border-border/10 focus-within:border-primary/40 transition-all duration-500 shadow-2xl">
                         <input 
                             type="text" 
-                            placeholder="Type here (e.g. A birthday gift for my sister who loves coffee)"
-                            className="flex-1 bg-transparent border-none focus:outline-none py-5 text-white font-bold placeholder:text-white/20 text-sm tracking-wide"
+                            placeholder="A birthday gift for my sister who loves coffee..."
+                            className="flex-1 bg-transparent border-none focus:outline-none py-5 pl-10 text-foreground font-bold placeholder:text-foreground/20 text-sm"
                             value={input}
                             onChange={(e) => setInput(e.target.value)}
                             onKeyDown={(e) => e.key === "Enter" && handleSend()}
@@ -236,20 +252,16 @@ export default function AIAssistantPage() {
                         <button 
                             onClick={handleSend}
                             disabled={!input.trim() || loading}
-                            className="w-16 h-16 rounded-full bg-primary text-white flex items-center justify-center shadow-2xl shadow-primary/40 active:scale-90 transition-all duration-500 disabled:opacity-20 disabled:grayscale hover:rotate-12"
+                            className="w-14 h-14 rounded-full bg-primary text-white flex items-center justify-center shadow-lg active:scale-95 transition-all disabled:opacity-20"
                         >
                             <Send className="w-6 h-6" />
                         </button>
                     </div>
                 </div>
-                <div className="flex justify-center gap-10 mt-8">
-                    <p className="text-[9px] font-black uppercase tracking-[0.4em] text-white/20 flex items-center gap-2">
-                        <Zap className="w-3.5 h-3.5 text-primary" />
-                        PERSONALIZED SUGGESTIONS
-                    </p>
-                    <p className="text-[9px] font-black uppercase tracking-[0.4em] text-white/20 flex items-center gap-2">
-                        <Gift className="w-3.5 h-3.5 text-white/40" />
-                        EXPRESS CHECKOUT
+                <div className="flex justify-center gap-8 mt-6">
+                    <p className="text-[8px] font-black uppercase tracking-[0.3em] text-foreground/20 flex items-center gap-2">
+                        <Zap className="w-3 h-3 text-primary" />
+                        PERSONALIZED LIFESTYLE SUGGESTIONS
                     </p>
                 </div>
             </div>
