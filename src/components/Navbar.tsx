@@ -55,8 +55,8 @@ export default function Navbar() {
       <div className={cn(
           "max-w-[14000px] mx-auto rounded-[2.5rem] transition-all duration-700 flex items-center justify-between px-8 md:px-12 py-4 relative group",
           isScrolled 
-            ? "bg-background/95 shadow-[0_32px_80px_-16px_rgba(0,0,0,0.12)] border border-border/60 dark:bg-background/80 dark:border-border/40 backdrop-blur-3xl" 
-            : "bg-background/60 border border-border/40 backdrop-blur-md dark:bg-background/10 dark:border-white/10"
+            ? "bg-background/95 shadow-[0_32px_80px_-16px_rgba(0,0,0,0.12)] border border-border/60 backdrop-blur-3xl" 
+            : "bg-background/60 border border-border/40 backdrop-blur-md"
       )}>
         {/* Superior Logo */}
         <Link href="/" className="flex items-center gap-4 group/logo relative">
@@ -64,7 +64,7 @@ export default function Navbar() {
             <Gift className="text-white w-6 h-6" />
           </div>
           <span className="text-2xl md:text-3xl font-playfair font-black text-foreground tracking-tighter uppercase italic leading-none transition-colors duration-500">
-            Gift<span className="text-secondary dark:text-white/60 not-italic group-hover/logo:text-primary transition-colors">Oracle.</span>
+            Gift<span className="text-secondary opacity-60 dark:opacity-100 not-italic group-hover/logo:text-primary transition-colors">Oracle.</span>
           </span>
           {isScrolled && (
             <motion.div 

@@ -112,7 +112,7 @@ export default function HomePage() {
           { icon: GiftIcon, title: "Personal touch", subtitle: "Free handcrafted gift notes" },
         ].map((item, i) => (
           <div key={i} className="flex flex-col items-center text-center gap-4 group">
-            <div className="w-16 h-16 bg-accent/20 dark:bg-accent/5 rounded-3xl flex items-center justify-center text-primary group-hover:scale-110 group-hover:-rotate-6 transition-all duration-500 shadow-xl border border-white/20">
+            <div className="w-16 h-16 bg-accent/20 rounded-3xl flex items-center justify-center text-primary group-hover:scale-110 group-hover:-rotate-6 transition-all duration-500 shadow-xl border border-white/20">
               <item.icon className="w-6 h-6" />
             </div>
             <div className="space-y-1">
@@ -124,13 +124,13 @@ export default function HomePage() {
       </div>
 
       {/* Gift Finder Section */}
-      <section className="bg-card dark:bg-[#0f0f0f] text-foreground dark:text-white rounded-[2.5rem] md:rounded-[3.5rem] p-6 md:p-10 lg:p-12 relative overflow-hidden mb-32 shadow-2xl min-h-[50vh] md:min-h-[65vh] flex items-center border border-border/10 dark:border-white/5 transition-colors duration-500">
+      <section className="bg-card text-foreground rounded-[2.5rem] md:rounded-[3.5rem] p-6 md:p-10 lg:p-12 relative overflow-hidden mb-32 shadow-2xl min-h-[50vh] md:min-h-[65vh] flex items-center border border-border/10 transition-colors duration-500">
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/30 blur-[150px] rounded-full -mr-24 -mt-24 animate-pulse" />
         <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-primary/10 blur-[100px] rounded-full -ml-24 -mb-24" />
         
         <div className="relative z-10 grid lg:grid-cols-2 gap-12 xl:gap-20 items-center w-full">
           <div>
-            <div className="inline-flex items-center gap-3 px-5 py-2.5 bg-accent/20 dark:bg-white/5 backdrop-blur-3xl text-primary border border-border/20 dark:border-white/10 rounded-xl text-[9px] font-black uppercase tracking-[0.4em] mb-8">
+            <div className="inline-flex items-center gap-3 px-5 py-2.5 bg-accent/20 backdrop-blur-3xl text-primary border border-border/20 rounded-xl text-[9px] font-black uppercase tracking-[0.4em] mb-8">
               <Sparkles className="w-4 h-4" />
               Intelligence Gifting
             </div>
@@ -138,7 +138,7 @@ export default function HomePage() {
               Solve the <br />
               <span className="not-italic text-primary">Gifting Puzzle.</span>
             </h2>
-            <p className="text-foreground/40 dark:text-white/40 text-lg mb-10 max-w-sm leading-relaxed font-medium italic transition-colors duration-500">
+            <p className="text-foreground/40 text-lg mb-10 max-w-sm leading-relaxed font-medium italic transition-colors duration-500">
               Our AI Genius deciphers personalities to pinpoint the exact gesture they&apos;ll cherish forever.
             </p>
             <Link 
@@ -159,7 +159,7 @@ export default function HomePage() {
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
                 className={cn(
-                  "aspect-[4/5] rounded-[2.5rem] overflow-hidden relative group cursor-pointer shadow-2xl border border-border/10 dark:border-white/10 transition-all duration-500",
+                  "aspect-[4/5] rounded-[2.5rem] overflow-hidden relative group cursor-pointer shadow-2xl border border-border/10 transition-all duration-500",
                   i % 2 === 0 ? "mt-12" : ""
                 )}
               >
@@ -210,7 +210,7 @@ export default function HomePage() {
 
       {/* Luxury Tiers / Brand Sections */}
       <section className="grid md:grid-cols-2 gap-10">
-        <div className="group bg-accent/40 dark:bg-[#0f0f0f] rounded-[4rem] p-12 md:p-16 relative overflow-hidden transition-all duration-700 hover:shadow-2xl border border-border/10">
+        <div className="group bg-accent/40 dark:bg-card/40 rounded-[4rem] p-12 md:p-16 relative overflow-hidden transition-all duration-700 hover:shadow-2xl border border-border/10">
           <div className="relative z-10 space-y-8">
             <Crown className="w-12 h-12 text-primary animate-float" />
             <h3 className="text-4xl md:text-5xl font-playfair font-black text-foreground leading-[1.1] tracking-tighter">

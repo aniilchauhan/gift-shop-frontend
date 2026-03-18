@@ -30,7 +30,7 @@ export default function ProductCard({ product }: ProductCardProps) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.8, ease: [0.23, 1, 0.32, 1] }}
-      className="group relative bg-white dark:bg-[#080808] rounded-[3.5rem] overflow-hidden border border-border/40 dark:border-white/5 hover:border-primary/30 transition-all duration-700 shadow-2xl hover:-translate-y-4"
+      className="group relative bg-card rounded-[3.5rem] overflow-hidden border border-border/40 hover:border-primary/30 transition-all duration-700 shadow-2xl hover:-translate-y-4"
     >
       {/* Visual Substrate */}
       <div className="relative aspect-[4/5] overflow-hidden bg-accent/20">
@@ -92,7 +92,7 @@ export default function ProductCard({ product }: ProductCardProps) {
       </div>
 
       {/* Metadata Layer */}
-      <div className="p-10 bg-white dark:bg-transparent transition-colors duration-500">
+      <div className="p-10 bg-card transition-colors duration-500">
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-2">
             <div className="w-1.5 h-1.5 bg-primary rounded-full animate-pulse" />
@@ -112,17 +112,17 @@ export default function ProductCard({ product }: ProductCardProps) {
             </h3>
         </Link>
         
-        <p className="text-sm text-foreground/60 dark:text-foreground/40 line-clamp-2 mb-8 font-medium italic leading-relaxed transition-colors duration-500">
+        <p className="text-sm text-foreground/60 line-clamp-2 mb-8 font-medium italic leading-relaxed transition-colors duration-500">
           {product.description}
         </p>
 
         <div className="flex items-end justify-between border-t border-border/10 dark:border-white/5 pt-8 transition-colors duration-500">
             <div className="flex flex-col">
-                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-foreground/30 dark:text-foreground/20 mb-2 transition-colors duration-500">Manifest Value</span>
+                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-foreground/30 mb-2 transition-colors duration-500">Manifest Value</span>
                 <div className="flex items-center gap-4">
                     <span className="text-3xl font-black text-foreground italic tracking-tighter group-hover:scale-110 origin-left transition-all duration-700">₹{product.price}</span>
                     {product.originalPrice && (
-                        <span className="text-sm text-foreground/30 dark:text-foreground/20 line-through font-bold transition-colors duration-500">₹{product.originalPrice}</span>
+                        <span className="text-sm text-foreground/30 line-through font-bold transition-colors duration-500">₹{product.originalPrice}</span>
                     )}
                 </div>
             </div>

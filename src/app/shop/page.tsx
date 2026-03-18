@@ -118,7 +118,7 @@ export default function ShopPage() {
   }, [products, activeCategory, searchQuery, sortOrder]);
 
   return (
-    <div className="bg-white dark:bg-black min-h-screen">
+    <div className="bg-background min-h-screen">
       <div className="max-w-7xl mx-auto px-6 md:px-12 py-12 pb-32">
         <div className="flex flex-col lg:flex-row gap-20">
           
@@ -141,7 +141,7 @@ export default function ShopPage() {
                       "w-full text-left px-8 py-5 rounded-[2rem] transition-all font-black text-[10px] uppercase tracking-[0.2em] relative overflow-hidden group",
                       activeStore === store 
                         ? "bg-primary text-white shadow-2xl shadow-primary/40 italic" 
-                        : "hover:bg-accent/20 dark:hover:bg-white/5 text-foreground/40"
+                        : "hover:bg-accent/20 text-foreground/40"
                     )}
                   >
                     <span className="relative z-10">{store} Store</span>
@@ -213,7 +213,7 @@ export default function ShopPage() {
                           <input 
                               type="text" 
                               placeholder="Locate within the collective..."
-                              className="w-full bg-accent dark:bg-white/5 border-2 border-transparent focus:border-primary/30 focus:outline-none rounded-[2.5rem] py-8 pl-20 pr-10 font-black text-[10px] uppercase tracking-[0.3em] shadow-2xl transition-all placeholder:text-foreground/10 text-foreground"
+                               className="w-full bg-accent border-2 border-transparent focus:border-primary/30 focus:outline-none rounded-[2.5rem] py-8 pl-20 pr-10 font-black text-[10px] uppercase tracking-[0.3em] shadow-2xl transition-all placeholder:text-foreground/10 text-foreground"
                               value={searchQuery}
                               onChange={(e) => setSearchQuery(e.target.value)}
                           />
@@ -232,7 +232,7 @@ export default function ShopPage() {
                       <span className="text-[10px] font-black uppercase tracking-[0.4em] text-foreground/20 transition-colors duration-500">Sort Atmosphere</span>
                       <div className="relative group">
                         <select 
-                            className="bg-accent dark:bg-white/5 px-8 py-4 rounded-2xl font-black text-[10px] uppercase tracking-[0.3em] focus:outline-none cursor-pointer appearance-none pr-12 italic text-primary transition-all border border-border/10"
+                            className="bg-accent px-8 py-4 rounded-2xl font-black text-[10px] uppercase tracking-[0.3em] focus:outline-none cursor-pointer appearance-none pr-12 italic text-primary transition-all border border-border/10"
                             value={sortOrder}
                             onChange={(e) => setSortOrder(e.target.value)}
                         >
@@ -269,7 +269,7 @@ export default function ShopPage() {
                 <motion.div 
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="min-h-[500px] flex flex-col items-center justify-center text-center p-20 bg-accent/10 dark:bg-white/5 rounded-[4rem] border border-dashed border-border/20"
+                    className="min-h-[500px] flex flex-col items-center justify-center text-center p-20 bg-accent/10 rounded-[4rem] border border-dashed border-border/20"
                 >
                     <div className="w-24 h-24 bg-accent/30 rounded-full flex items-center justify-center mb-8 animate-pulse">
                       <Search className="w-10 h-10 text-foreground/20" />
@@ -288,7 +288,7 @@ export default function ShopPage() {
             {loading && (
                 <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-12">
                   {[1,2,3,4,5,6].map(i => (
-                      <div key={i} className="aspect-[4/5] bg-accent/20 dark:bg-white/5 rounded-[3rem] animate-pulse" />
+                      <div key={i} className="aspect-[4/5] bg-accent/20 rounded-[3rem] animate-pulse" />
                   ))}
                 </div>
             )}
@@ -312,7 +312,7 @@ export default function ShopPage() {
                     animate={{ x: 0 }}
                     exit={{ x: "100%" }}
                     transition={{ type: "spring", damping: 25, stiffness: 200 }}
-                    className="fixed inset-y-0 right-0 w-full max-w-sm bg-white dark:bg-[#0a0a0a] z-[101] lg:hidden p-10 shadow-2xl"
+                    className="fixed inset-y-0 right-0 w-full max-w-sm bg-background z-[101] lg:hidden p-10 shadow-2xl"
                 >
                     <div className="flex items-center justify-between mb-16">
                         <h2 className="text-4xl font-playfair font-black italic">Refine <span className="not-italic text-primary">Vault.</span></h2>

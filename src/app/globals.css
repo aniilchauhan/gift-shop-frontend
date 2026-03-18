@@ -14,14 +14,6 @@
   --font-playfair: var(--font-playfair);
 }
 
-.dark {
-  --background: #060606;
-  --foreground: #fafafa;
-  --card: #0a0a0a;
-  --border: #1a1a1a;
-  --accent: #111111;
-}
-
 :root {
   --background: #ffffff;
   --foreground: #0a0a0a;
@@ -32,6 +24,18 @@
   --border: #eaeaec;
   --card: #ffffff;
 }
+
+.dark {
+  --background: #060606;
+  --foreground: #fafafa;
+  --primary: #ff3f6c;
+  --primary-rgb: 255, 63, 108;
+  --secondary: #282c3f;
+  --accent: #111111;
+  --border: #1a1a1a;
+  --card: #0a0a0a;
+}
+
 
 @layer base {
   body {

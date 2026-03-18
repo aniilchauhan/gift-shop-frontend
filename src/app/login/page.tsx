@@ -41,16 +41,24 @@ export default function LoginPage() {
     }
   };
 
-  const useTestCredentials = async () => {
-    setEmail("user@example.com");
-    setPassword("password");
+  const handleTestLogin = async (role: "user" | "admin") => {
+    let testEmail = "testuser@example.com";
+    let testPassword = "password123";
+    
+    if (role === "admin") {
+      testEmail = "admin@example.com";
+      testPassword = "Admin@12345";
+    }
+
+    setEmail(testEmail);
+    setPassword(testPassword);
     try {
       setLoading(true);
       setError("");
-      await login("user@example.com", "password");
+      await login(testEmail, testPassword);
       router.push("/");
     } catch (err: any) {
-      setError(err.response?.data?.message || "Test login failed");
+      setError(err.response?.data?.message || `Test ${role} login failed`);
     } finally {
       setLoading(false);
     }
@@ -165,16 +173,26 @@ export default function LoginPage() {
                 Request Invitation
               </Link>
             </p>
-            <button 
-              onClick={useTestCredentials}
-              className="flex items-center gap-2 mx-auto text-[9px] font-black text-foreground/20 hover:text-primary transition-colors uppercase tracking-[0.3em]"
-            >
-              <Zap className="w-3 h-3 transition-transform group-hover:scale-110" />
-              Incognito Mode (Test)
-            </button>
+            <div className="flex items-center justify-center gap-8">
+                <button 
+                onClick={() => handleTestLogin("user")}
+                className="flex items-center gap-2 text-[9px] font-black text-foreground/20 hover:text-primary transition-colors uppercase tracking-[0.3em]"
+                >
+                <Zap className="w-3 h-3" />
+                Test User
+                </button>
+                <button 
+                onClick={() => handleTestLogin("admin")}
+                className="flex items-center gap-2 text-[9px] font-black text-foreground/20 hover:text-secondary transition-colors uppercase tracking-[0.3em]"
+                >
+                <Lock className="w-3 h-3" />
+                Admin
+                </button>
+            </div>
           </div>
         </div>
       </motion.div>
     </div>
+
   );
 }
