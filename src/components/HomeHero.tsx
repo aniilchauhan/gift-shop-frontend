@@ -9,24 +9,24 @@ import { cn } from "@/lib/utils";
 const banners = [
   { 
     id: 1, 
-    title: "Premium \nCollections.", 
-    subtitle: "Discover our most precious gems and handcrafted gifts for your loved ones.", 
-    image: "/hero/celestial.png", 
-    badge: "COLLECTION 01" 
+    title: "5000+ New \nArrivals.", 
+    subtitle: "Explore our biggest update yet with premium luxury sets for every occasion.", 
+    image: "https://images.unsplash.com/photo-1513201099705-a9746e1e201f?q=80&w=2000", 
+    badge: "MEGA COLLECTION" 
   },
   { 
     id: 2, 
-    title: "Personalized \nGifts.", 
-    subtitle: "Turn ordinary moments into memories with gifts that speak your heart.", 
-    image: "/hero/alchemy.png", 
-    badge: "NEW ARRIVALS" 
+    title: "The Women \nEdit 2026.", 
+    subtitle: "Handpicked jewelry, makeup and skincare sets designed to dazzle.", 
+    image: "https://images.unsplash.com/photo-1549462184-b09ad0a4460c?q=80&w=2000", 
+    badge: "EXCLUSIVE" 
   },
   { 
     id: 3, 
-    title: "Luxury \nHampers.", 
-    subtitle: "The ultimate indulgence for someone who deserves the best of everything.", 
-    image: "/hero/curations.png", 
-    badge: "BEST SELLER" 
+    title: "Luxury Sets \nUpto 40% Off.", 
+    subtitle: "Bestselling hampers and premium gift boxes at unbeatable prices.", 
+    image: "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&w=2000", 
+    badge: "LIMITED OFFER" 
   },
 ];
 

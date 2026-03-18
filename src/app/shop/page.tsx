@@ -195,59 +195,59 @@ export default function ShopPage() {
           {/* Main Boutique Grid */}
           <div className="flex-1">
             {/* Cinematic Header */}
-            <div className="flex flex-col gap-12 mb-20 animate-in fade-in slide-in-from-bottom-10 duration-1000">
-               <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-12 text-center xl:text-left">
-                  <div className="space-y-6">
-                    <div className="inline-flex items-center gap-4 text-primary font-black text-[10px] uppercase tracking-[0.5em]">
-                        <Fingerprint className="w-5 h-5" />
-                        Signature Manifests
+            <div className="flex flex-col gap-6 mb-12 animate-in fade-in slide-in-from-bottom-5 duration-1000">
+               <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-8 text-center xl:text-left">
+                  <div className="space-y-3">
+                    <div className="inline-flex items-center gap-2 text-primary font-black text-[10px] uppercase tracking-[0.3em]">
+                        <Fingerprint className="w-4 h-4" />
+                        Premium Collections
                     </div>
-                    <h1 className="text-7xl md:text-9xl font-playfair font-black tracking-tighter italic leading-none text-foreground transition-colors duration-500">
-                        {activeStore} <span className="not-italic text-primary">Vault.</span>
+                    <h1 className="text-4xl md:text-6xl font-playfair font-black tracking-tighter italic leading-none text-foreground transition-colors duration-500">
+                        {activeStore} <span className="not-italic text-primary">Store.</span>
                     </h1>
-                    <p className="text-foreground/30 font-medium italic text-xl max-w-xl mx-auto xl:mx-0 leading-relaxed transition-colors duration-500">Synchronizing {filteredProducts.length} curated artifacts for your unique emotional frequency.</p>
+                    <p className="text-foreground/40 font-medium text-sm max-w-lg mx-auto xl:mx-0 leading-relaxed transition-colors duration-500">Discover over {filteredProducts.length} luxury gifts handpicked for your special moments.</p>
                   </div>
 
-                  <div className="flex items-center gap-6 self-center xl:self-end w-full max-w-xl">
+                  <div className="flex items-center gap-4 self-center xl:self-end w-full max-w-md">
                       <div className="relative group flex-1">
-                          <Search className="absolute left-8 top-1/2 -translate-y-1/2 w-6 h-6 text-foreground/20 group-focus-within:text-primary transition-all duration-500 scale-100 group-focus-within:scale-125" />
+                          <Search className="absolute left-6 top-1/2 -translate-y-1/2 w-4 h-4 text-foreground/20 group-focus-within:text-primary transition-all duration-500" />
                           <input 
                               type="text" 
-                              placeholder="Locate within the collective..."
-                               className="w-full bg-accent border-2 border-transparent focus:border-primary/30 focus:outline-none rounded-[2.5rem] py-8 pl-20 pr-10 font-black text-[10px] uppercase tracking-[0.3em] shadow-2xl transition-all placeholder:text-foreground/10 text-foreground"
+                              placeholder="Search gifts..."
+                               className="w-full bg-accent border border-border/10 focus:border-primary/30 focus:outline-none rounded-2xl py-4 pl-14 pr-6 font-bold text-xs shadow-xl transition-all placeholder:text-foreground/20 text-foreground"
                               value={searchQuery}
                               onChange={(e) => setSearchQuery(e.target.value)}
                           />
                       </div>
                       <button 
                           onClick={() => setIsSidebarOpen(true)}
-                          className="lg:hidden w-20 h-20 rounded-[2rem] bg-accent flex items-center justify-center shadow-2xl hover:scale-110 active:scale-90 transition-all border border-border/10"
+                          className="lg:hidden w-12 h-12 rounded-xl bg-accent flex items-center justify-center shadow-lg hover:bg-primary hover:text-white transition-all border border-border/10"
                       >
-                          <SlidersHorizontal className="w-8 h-8 text-foreground" />
+                          <SlidersHorizontal className="w-5 h-5" />
                       </button>
                   </div>
                </div>
 
-               <div className="flex flex-col md:flex-row items-center justify-between border-y border-border/10 py-10 gap-8">
-                   <div className="flex items-center gap-6">
-                      <span className="text-[10px] font-black uppercase tracking-[0.4em] text-foreground/20 transition-colors duration-500">Sort Atmosphere</span>
+               <div className="flex flex-col md:flex-row items-center justify-between border-y border-border/10 py-6 gap-6">
+                   <div className="flex items-center gap-4">
+                      <span className="text-[9px] font-black uppercase tracking-[0.2em] text-foreground/20 transition-colors duration-500">Sort By</span>
                       <div className="relative group">
                         <select 
-                            className="bg-accent px-8 py-4 rounded-2xl font-black text-[10px] uppercase tracking-[0.3em] focus:outline-none cursor-pointer appearance-none pr-12 italic text-primary transition-all border border-border/10"
+                            className="bg-accent px-6 py-3 rounded-xl font-bold text-[10px] uppercase tracking-wider focus:outline-none cursor-pointer appearance-none pr-10 italic text-primary transition-all border border-border/5"
                             value={sortOrder}
                             onChange={(e) => setSortOrder(e.target.value)}
                         >
-                            <option value="latest">Latest Manifestations</option>
-                            <option value="price-low">Exchange: Optimized</option>
-                            <option value="price-high">Exchange: Elite Only</option>
+                            <option value="latest">New Arrivals</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
                         </select>
-                        <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none text-primary group-hover:translate-y-0.5 transition-transform" />
+                        <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 pointer-events-none text-primary group-hover:translate-y-0.5 transition-transform" />
                       </div>
                    </div>
                    
-                   <div className="flex items-center gap-10">
-                      <div className="flex items-center gap-3 text-[10px] font-black uppercase tracking-[0.4em] text-foreground/30 italic transition-colors duration-500">
-                        <span className="text-foreground animate-pulse">{filteredProducts.length}</span> Resonant Records Detected
+                   <div className="flex items-center gap-6">
+                      <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-foreground/30 italic transition-colors duration-500">
+                        <span className="text-foreground">{filteredProducts.length}</span> Items Found
                       </div>
                       <div className="hidden sm:block w-[1px] h-8 bg-border/20" />
                       <div className="hidden sm:flex items-center gap-2 p-3 bg-primary/10 rounded-xl border border-primary/20 transition-colors duration-500">
