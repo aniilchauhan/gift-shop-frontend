@@ -106,7 +106,7 @@ export default function ProfilePage() {
                     <Link 
                         key={i} 
                         href={item.href}
-                        className="group flex items-center justify-between p-6 bg-white dark:bg-[#1a1a1a] rounded-[2rem] border border-border/40 hover:border-primary/40 hover:shadow-xl transition-all duration-300"
+                        className="group flex items-center justify-between p-6 bg-card rounded-[2rem] border border-border/40 hover:border-primary/40 hover:shadow-xl transition-all duration-300"
                     >
                         <div className="flex items-center gap-6">
                             <div className="w-12 h-12 bg-accent/30 rounded-2xl flex items-center justify-center text-foreground/40 group-hover:text-primary group-hover:bg-primary/10 transition-colors">
@@ -134,7 +134,7 @@ export default function ProfilePage() {
                         { title: "Secure Checkout", desc: "Your safety is our priority", icon: ShieldCheck },
                     ].map((perk, i) => (
                         <div key={i} className="flex gap-4">
-                            <div className="w-10 h-10 bg-white dark:bg-black rounded-xl flex items-center justify-center flex-shrink-0 shadow-sm">
+                            <div className="w-10 h-10 bg-background transition-colors duration-500 rounded-xl flex items-center justify-center flex-shrink-0 shadow-sm">
                                 <perk.icon className="w-5 h-5 text-primary" />
                             </div>
                             <div>

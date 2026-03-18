@@ -78,7 +78,7 @@ export default function ProductDetailsPage() {
   }, [id]);
 
   if (loading) return (
-    <div className="min-h-screen flex items-center justify-center bg-white dark:bg-black">
+    <div className="min-h-screen flex items-center justify-center bg-background transition-colors duration-500">
       <motion.div 
         animate={{ rotate: 360 }}
         transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
@@ -97,7 +97,7 @@ export default function ProductDetailsPage() {
   const inWishlist = isWishlisted(product._id);
 
   return (
-    <div className="bg-white dark:bg-black min-h-screen">
+    <div className="bg-background transition-colors duration-500 min-h-screen">
       <div className="max-w-7xl mx-auto px-6 md:px-12 py-12">
         {/* Breadcrumbs */}
         <nav className="flex items-center gap-4 text-[10px] font-black uppercase tracking-[0.2em] mb-12 overflow-x-auto no-scrollbar whitespace-nowrap">

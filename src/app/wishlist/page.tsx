@@ -26,7 +26,7 @@ export default function WishlistPage() {
 
   if (wishlist.length === 0) {
     return (
-      <div className="min-h-screen bg-white dark:bg-black flex flex-col items-center justify-center px-6">
+      <div className="min-h-screen bg-background transition-colors duration-500 flex flex-col items-center justify-center px-6">
         <div className="w-40 h-40 bg-accent/20 rounded-[3rem] flex items-center justify-center mb-12 relative group">
           <Heart className="w-16 h-16 text-foreground/10 group-hover:text-primary transition-all duration-700 group-hover:scale-110" />
           <div className="absolute inset-0 border-2 border-dashed border-foreground/5 rounded-[3rem] animate-spin-slow" />
@@ -48,7 +48,7 @@ export default function WishlistPage() {
   }
 
   return (
-    <div className="bg-white dark:bg-black min-h-screen pt-40 pb-40">
+    <div className="bg-background transition-colors duration-500 min-h-screen pt-40 pb-40">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-10 mb-24 border-b border-border/10 pb-16">
           <div>

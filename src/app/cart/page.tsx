@@ -25,7 +25,7 @@ export default function CartPage() {
 
   if (items.length === 0) {
     return (
-      <div className="min-h-screen bg-white dark:bg-black flex flex-col items-center justify-center px-6 pt-24">
+      <div className="min-h-screen bg-background transition-colors duration-500 flex flex-col items-center justify-center px-6 pt-24">
         <div className="relative mb-12">
             <div className="absolute inset-0 bg-primary/20 blur-3xl rounded-full scale-150 animate-pulse" />
             <div className="w-40 h-40 bg-accent/20 dark:bg-white/5 border border-white/10 rounded-[3rem] flex items-center justify-center relative z-10">
@@ -51,7 +51,7 @@ export default function CartPage() {
   }
 
   return (
-    <div className="bg-white dark:bg-black min-h-screen pt-32 pb-40">
+    <div className="bg-background transition-colors duration-500 min-h-screen pt-32 pb-40">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-10 mb-20 border-b border-border/10 pb-16">
           <div>

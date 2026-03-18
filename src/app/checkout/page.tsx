@@ -67,7 +67,7 @@ export default function CheckoutPage() {
 
   if (items.length === 0) {
     return (
-        <div className="min-h-screen bg-white dark:bg-black flex flex-col items-center justify-center p-8">
+        <div className="min-h-screen bg-background transition-colors duration-500 flex flex-col items-center justify-center p-8">
             <div className="w-24 h-24 bg-accent/20 rounded-full flex items-center justify-center mb-8">
                 <Gift className="w-10 h-10 text-primary" />
             </div>
@@ -90,7 +90,7 @@ export default function CheckoutPage() {
   const grandTotal = total + fees.shipping + fees.giftWrap + fees.tax;
 
   return (
-    <div className="bg-white dark:bg-black min-h-screen pt-32 pb-40">
+    <div className="bg-background transition-colors duration-500 min-h-screen pt-32 pb-40">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-10 mb-20 border-b border-border/10 pb-16">
           <div>

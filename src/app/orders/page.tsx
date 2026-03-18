@@ -74,7 +74,7 @@ export default function OrdersPage() {
                     onClick={() => setActiveTab(tab)}
                     className={cn(
                         "px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all",
-                        activeTab === tab ? "bg-white dark:bg-black text-primary shadow-lg" : "text-foreground/40 hover:text-foreground/60"
+                        activeTab === tab ? "bg-background transition-colors duration-500 text-primary shadow-lg" : "text-foreground/40 hover:text-foreground/60"
                     )}
                 >
                     {tab}

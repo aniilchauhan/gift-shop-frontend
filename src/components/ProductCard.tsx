@@ -17,6 +17,7 @@ interface ProductCardProps {
 export default function ProductCard({ product }: ProductCardProps) {
   const { addToCart } = useCart();
   const { toggleWishlist, isWishlisted } = useWishlist();
+  const [imgSrc, setImgSrc] = React.useState(product.imageUrl || "https://images.unsplash.com/photo-1513201099705-a9746e1e201f?q=80&w=1000&auto=format&fit=crop");
 
   const discount = product.originalPrice 
     ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100) 
@@ -36,9 +37,10 @@ export default function ProductCard({ product }: ProductCardProps) {
       <div className="relative aspect-square overflow-hidden bg-accent/20">
         <Link href={`/product/${product._id}`}>
             <Image 
-                src={product.imageUrl} 
+                src={imgSrc} 
                 alt={product.name}
                 fill
+                onError={() => setImgSrc("https://images.unsplash.com/photo-1549462184-b09ad0a4460c?q=80&w=1000&auto=format&fit=crop")}
                 className="object-cover group-hover:scale-125 transition-transform duration-[1500ms] ease-out brightness-[0.98] group-hover:brightness-100 dark:brightness-[0.8] dark:group-hover:brightness-100 transition-all"
             />
         </Link>

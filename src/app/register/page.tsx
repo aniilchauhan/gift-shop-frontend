@@ -38,7 +38,7 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen grid lg:grid-cols-2 relative overflow-hidden bg-white dark:bg-black">
+    <div className="min-h-screen grid lg:grid-cols-2 relative overflow-hidden bg-background transition-colors duration-500">
       {/* Decorative Background Elements */}
       <div className="absolute top-0 right-1/2 w-[600px] h-[600px] bg-primary/5 blur-[150px] rounded-full -mr-32 -mt-32 pointer-events-none" />
       
