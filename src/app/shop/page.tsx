@@ -71,7 +71,7 @@ const MOCK_PRODUCTS: Product[] = [
   }
 ];
 
-export default function ShopPage() {
+function ShopContent() {
   const searchParams = useSearchParams();
   const initialStore = (searchParams.get("store") as "Essentials" | "Luxe" | "GenZ") || "Essentials";
   const initialCategory = searchParams.get("category") || "All";
@@ -376,5 +376,13 @@ export default function ShopPage() {
         )}
       </AnimatePresence>
     </div>
+  );
+}
+
+export default function ShopPage() {
+  return (
+    <React.Suspense fallback={<div className="min-h-screen flex items-center justify-center"><div className="w-10 h-10 border-4 border-primary border-t-transparent rounded-full animate-spin"></div></div>}>
+      <ShopContent />
+    </React.Suspense>
   );
 }

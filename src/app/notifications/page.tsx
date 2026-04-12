@@ -14,7 +14,6 @@ import {
   CheckCheck,
   Info,
   ChevronRight,
-  Announce,
   Clock,
   Sparkles
 } from "lucide-react";

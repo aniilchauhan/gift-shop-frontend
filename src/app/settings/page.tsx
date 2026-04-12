@@ -19,7 +19,8 @@ import {
   LogOut,
   Save,
   CheckCircle2,
-  XCircle
+  XCircle,
+  Zap
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/context/AuthContext";
