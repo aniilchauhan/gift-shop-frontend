@@ -259,7 +259,7 @@ export default function ProductDetailsPage() {
               </p>
               
               <div className="p-12 bg-accent/30 dark:glass-dark rounded-[4rem] border border-blue-500/10 dark:border-blue-500/10 relative overflow-hidden group transition-colors duration-500">
-                <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500/5 blur-[100px] rounded-full -mr-32 -mt-32 animate-pulse" />
+                <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500/5 blur-[100px] rounded-full -mr-32 -mt-32" />
                 <div className="relative z-10">
                     <div className="flex items-center gap-6 mb-8 text-blue-500/40">
                         <Terminal className="w-8 h-8" />

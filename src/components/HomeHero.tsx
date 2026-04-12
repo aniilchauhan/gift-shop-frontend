@@ -18,7 +18,7 @@ const banners = [
     id: 2, 
     title: "The Women \nEdit 2026.", 
     subtitle: "Handpicked jewelry, makeup and skincare sets designed to dazzle.", 
-    image: "https://images.unsplash.com/photo-1549462184-b09ad0a4460c?q=80&w=2000", 
+    image: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?q=80&w=2000", 
     badge: "EXCLUSIVE" 
   },
   { 
@@ -62,6 +62,7 @@ export default function HomeHero() {
               src={banners[current].image} 
               alt={banners[current].title}
               fill
+              sizes="100vw"
               className="object-cover brightness-[0.6]"
               priority
             />
@@ -111,11 +112,19 @@ export default function HomeHero() {
                 transition={{ delay: 1.2 }}
                 className="flex flex-wrap gap-8 pt-6"
               >
-                <button className="bg-primary hover:bg-white hover:text-black text-white font-black px-14 py-7 rounded-[1.5rem] shadow-2xl shadow-primary/40 flex items-center gap-4 group transition-all duration-700 active:scale-95 text-[10px] uppercase tracking-[0.4em]">
+                <button 
+                  type="button"
+                  className="bg-primary hover:bg-white hover:text-black text-white font-black px-14 py-7 rounded-[1.5rem] shadow-2xl shadow-primary/40 flex items-center gap-4 group transition-all duration-700 active:scale-95 text-[10px] uppercase tracking-[0.4em]"
+                  suppressHydrationWarning
+                >
                   Shop Now
                   <ArrowRight className="w-5 h-5 group-hover:translate-x-2 transition-transform duration-500" />
                 </button>
-                <button className="bg-white/5 hover:bg-white text-white hover:text-black backdrop-blur-3xl border border-white/10 font-black px-14 py-7 rounded-[1.5rem] transition-all duration-700 active:scale-95 text-[10px] uppercase tracking-[0.4em]">
+                <button 
+                  type="button"
+                  className="bg-white/5 hover:bg-white text-white hover:text-black backdrop-blur-3xl border border-white/10 font-black px-14 py-7 rounded-[1.5rem] transition-all duration-700 active:scale-95 text-[10px] uppercase tracking-[0.4em]"
+                  suppressHydrationWarning
+                >
                   View More
                 </button>
               </motion.div>
@@ -152,14 +161,18 @@ export default function HomeHero() {
         
         <div className="flex gap-4 p-2 bg-white/5 backdrop-blur-3xl rounded-[2.5rem] border border-white/10">
             <button 
+                type="button"
                 onClick={() => setCurrent((prev) => (prev - 1 + banners.length) % banners.length)}
                 className="w-16 h-16 rounded-[2rem] bg-white/5 hover:bg-primary hover:text-white transition-all duration-500 flex items-center justify-center text-white/40 group"
+                suppressHydrationWarning
             >
                 <ChevronLeft className="w-6 h-6 group-hover:scale-110 transition-transform" />
             </button>
             <button 
+                type="button"
                 onClick={() => setCurrent((prev) => (prev + 1) % banners.length)}
                 className="w-16 h-16 rounded-[2rem] bg-white/5 hover:bg-primary hover:text-white transition-all duration-500 flex items-center justify-center text-white/40 group"
+                suppressHydrationWarning
             >
                 <ChevronRight className="w-6 h-6 group-hover:scale-110 transition-transform" />
             </button>

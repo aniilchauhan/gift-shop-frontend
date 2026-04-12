@@ -26,8 +26,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${inter.variable} ${playfair.variable} font-sans min-h-screen flex flex-col bg-background text-foreground`}>
+    <html lang="en" suppressHydrationWarning>
+      <body 
+        className={`${inter.variable} ${playfair.variable} font-sans min-h-screen flex flex-col bg-background text-foreground`}
+        suppressHydrationWarning
+      >
         <ThemeProvider>
           <AuthProvider>
             <CartProvider>

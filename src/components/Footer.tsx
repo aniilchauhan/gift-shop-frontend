@@ -66,8 +66,10 @@ export default function Footer() {
                 <div className="flex items-center gap-5">
                     {[Instagram, Facebook, Twitter, Youtube].map((Icon, i) => (
                         <button 
-                        key={i} 
-                        className="w-12 h-12 rounded-2xl bg-accent dark:bg-white/5 flex items-center justify-center text-foreground/60 dark:text-foreground/30 hover:bg-primary hover:text-white transition-all duration-700 border border-border/30 dark:border-white/10 hover:border-primary/50 group"
+                          key={i} 
+                          type="button"
+                          className="w-12 h-12 rounded-2xl bg-accent dark:bg-white/5 flex items-center justify-center text-foreground/60 dark:text-foreground/30 hover:bg-primary hover:text-white transition-all duration-700 border border-border/30 dark:border-white/10 hover:border-primary/50 group"
+                          suppressHydrationWarning
                         >
                         <Icon className="w-5 h-5 group-hover:scale-110 transition-transform" />
                         </button>
@@ -106,8 +108,13 @@ export default function Footer() {
                         type="email" 
                         placeholder="Your Email..." 
                         className="w-full bg-accent dark:bg-white/5 border border-border/30 dark:border-white/10 rounded-2xl px-6 py-4 text-xs font-black uppercase tracking-widest focus:outline-none focus:border-primary/50 transition-all placeholder:text-foreground/30 text-foreground"
+                        suppressHydrationWarning
                     />
-                    <button className="absolute right-2 top-2 w-10 h-10 bg-primary rounded-xl flex items-center justify-center hover:scale-110 active:scale-90 transition-all shadow-lg shadow-primary/20">
+                    <button 
+                      type="button"
+                      className="absolute right-2 top-2 w-10 h-10 bg-primary rounded-xl flex items-center justify-center hover:scale-110 active:scale-90 transition-all shadow-lg shadow-primary/20"
+                      suppressHydrationWarning
+                    >
                         <Send className="w-4 h-4 text-white" />
                     </button>
                 </div>

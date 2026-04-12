@@ -55,7 +55,7 @@ export default function Navbar() {
 
 
       <div className={cn(
-          "max-w-[14000px] mx-auto rounded-[2.5rem] transition-all duration-700 flex items-center justify-between px-8 md:px-12 py-4 relative group",
+          "max-w-[1400px] mx-auto rounded-[2.5rem] transition-all duration-700 flex items-center justify-between px-8 md:px-12 py-4 relative group",
           isScrolled 
             ? "bg-background/95 shadow-[0_32px_80px_-16px_rgba(0,0,0,0.12)] border border-border/60 backdrop-blur-3xl" 
             : "bg-background/60 border border-border/40 backdrop-blur-md"
@@ -129,7 +129,9 @@ export default function Navbar() {
             </Link>
 
             <button 
+              type="button"
               onClick={toggleTheme}
+              suppressHydrationWarning
               className="p-4 rounded-2xl bg-accent/60 dark:bg-white/5 hover:bg-accent dark:hover:bg-white/10 transition-all group/theme border border-border/40 dark:border-white/5"
             >
               {theme === "dark" ? (
@@ -140,8 +142,10 @@ export default function Navbar() {
             </button>
 
             <button 
+              type="button"
               className="lg:hidden p-4 rounded-2xl bg-accent/60 dark:bg-white/5 border border-border/40"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              suppressHydrationWarning
             >
               {isMobileMenuOpen ? <X className="w-5 h-5 text-foreground" /> : <Menu className="w-5 h-5 text-foreground" />}
             </button>

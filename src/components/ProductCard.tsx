@@ -35,14 +35,18 @@ export default function ProductCard({ product }: ProductCardProps) {
     >
       {/* Visual Substrate */}
       <div className="relative aspect-square overflow-hidden bg-accent/20">
-        <Link href={`/product/${product._id}`}>
-            <Image 
-                src={imgSrc} 
-                alt={product.name}
-                fill
-                onError={() => setImgSrc("https://images.unsplash.com/photo-1549462184-b09ad0a4460c?q=80&w=1000&auto=format&fit=crop")}
-                className="object-cover group-hover:scale-125 transition-transform duration-[1500ms] ease-out brightness-[0.98] group-hover:brightness-100 dark:brightness-[0.8] dark:group-hover:brightness-100 transition-all"
-            />
+        <Link href={`/product/${product._id}`} className="block w-full h-full">
+            <div className="relative w-full h-full">
+                <Image 
+                    src={imgSrc} 
+                    alt={product.name}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+                    onError={() => setImgSrc("https://images.unsplash.com/photo-1549462184-b09ad0a4460c?q=80&w=1000&auto=format&fit=crop")}
+                    className="object-cover group-hover:scale-125 transition-transform duration-[1500ms] ease-out brightness-[0.98] group-hover:brightness-100 dark:brightness-[0.8] dark:group-hover:brightness-100 transition-all"
+                    suppressHydrationWarning
+                />
+            </div>
         </Link>
         
         {/* Cinematic Badges */}
@@ -61,6 +65,7 @@ export default function ProductCard({ product }: ProductCardProps) {
 
         {/* Neural Toggle (Wishlist) */}
         <button 
+            type="button"
             onClick={() => toggleWishlist(product)}
             className={cn(
                 "absolute top-4 right-4 w-10 h-10 rounded-xl backdrop-blur-3xl flex items-center justify-center transition-all duration-700 shadow-2xl z-20 group/heart",
@@ -68,6 +73,7 @@ export default function ProductCard({ product }: ProductCardProps) {
                     ? "bg-primary text-white" 
                     : "bg-white/60 dark:bg-black/40 text-foreground/60 dark:text-white/40 border border-border/20 dark:border-white/10 hover:bg-foreground hover:text-background"
             )}
+            suppressHydrationWarning
         >
           <Heart className={cn("w-4 h-4 transition-all duration-500 group-hover/heart:scale-125", inWishlist && "fill-current")} />
         </button>
@@ -75,8 +81,10 @@ export default function ProductCard({ product }: ProductCardProps) {
         {/* Global Action Overlay */}
         <div className="absolute inset-x-0 bottom-0 p-4 translate-y-20 group-hover:translate-y-0 transition-transform duration-700 opacity-0 group-hover:opacity-100 flex gap-2 z-30">
             <button 
+                type="button"
                 onClick={() => addToCart(product)}
                 className="flex-1 bg-foreground text-background hover:bg-primary hover:text-white font-black py-3 rounded-xl shadow-2xl transition-all active:scale-95 text-[8px] uppercase tracking-[0.2em] flex items-center justify-center gap-2 group/cart"
+                suppressHydrationWarning
             >
                 <Zap className="w-3 h-3 group-hover/cart:animate-pulse" />
                 Add

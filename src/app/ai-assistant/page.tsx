@@ -109,7 +109,7 @@ export default function AIAssistantPage() {
   return (
     <div className="min-h-screen bg-background transition-colors duration-500 relative overflow-hidden flex flex-col pt-20 pb-12">
       {/* Decorative Cinematic Elements */}
-      <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-primary/5 blur-[150px] rounded-full -mr-64 -mt-64 animate-pulse pointer-events-none" />
+      <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-primary/5 blur-[150px] rounded-full -mr-64 -mt-64 pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-primary/10 blur-[120px] rounded-full -ml-32 -mb-32 pointer-events-none" />
       <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-[0.03] pointer-events-none" />
 

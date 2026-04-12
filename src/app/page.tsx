@@ -66,7 +66,7 @@ const MOCK_PRODUCTS: Product[] = [
     _id: 'f1',
     name: 'Opulent Orchid Dream',
     price: 1599,
-    imageUrl: 'https://images.unsplash.com/photo-1518657493255-f7d46d77fcf5?w=800&q=80',
+    imageUrl: 'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?w=800&q=80',
     badge: 'Elegant',
     rating: 4.9,
     ratingCount: 120,
@@ -125,7 +125,7 @@ export default function HomePage() {
 
       {/* Gift Finder Section */}
       <section className="bg-card text-foreground rounded-[2.5rem] md:rounded-[3.5rem] p-6 md:p-10 lg:p-12 relative overflow-hidden mb-32 shadow-2xl min-h-[50vh] md:min-h-[65vh] flex items-center border border-border/10 transition-colors duration-500">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/30 blur-[150px] rounded-full -mr-24 -mt-24 animate-pulse" />
+        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/30 blur-[150px] rounded-full -mr-24 -mt-24" />
         <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-primary/10 blur-[100px] rounded-full -ml-24 -mb-24" />
         
         <div className="relative z-10 grid lg:grid-cols-2 gap-12 xl:gap-20 items-center w-full">
@@ -165,13 +165,14 @@ export default function HomePage() {
               >
                 <Image 
                   src={`https://images.unsplash.com/photo-${[
-                    '1481391319762-47dff72954d9', 
                     '1513201099705-a9746e1e201f', 
                     '1512436991641-6745cdb1723f', 
-                    '1549462184-b09ad0a4460c'
+                    '1513201099705-a9746e1e201f',
+                    '1523293182086-7651a899d37f'
                   ][i-1]}?w=800&q=90`}
                   alt="Premium gift curation"
                   fill
+                  sizes="(max-width: 768px) 50vw, 25vw"
                   className="object-cover group-hover:scale-110 transition-transform duration-1000 brightness-[0.95] dark:brightness-[0.7] group-hover:brightness-100"
                 />
               </motion.div>
@@ -236,8 +237,8 @@ export default function HomePage() {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
           {[
             { name: "Jewelry", count: "850+ items", img: "1515562141207-7a88fb7ce338", cat: "For Her - Jewelry", store: "Luxe" },
-            { name: "Perfumes", count: "420+ items", img: "1588776813702-ae177a41d891", cat: "For Her - Perfumes", store: "Luxe" },
-            { name: "Ethnic Wear", count: "600+ items", img: "1610030169742-de7c0c2d3895", cat: "For Her - Ethnic Wear", store: "Luxe" },
+            { name: "Perfumes", count: "420+ items", img: "1541643600914-78b084683601", cat: "For Her - Perfumes", store: "Luxe" },
+            { name: "Ethnic Wear", count: "600+ items", img: "1617627143750-d86bc21e42bb", cat: "For Her - Ethnic Wear", store: "Luxe" },
             { name: "Watches", count: "340+ items", img: "1546868871-7041f2a55e12", cat: "For Her - Watches", store: "Luxe" },
           ].map((item, i) => (
             <Link 
@@ -245,12 +246,15 @@ export default function HomePage() {
               href={`/shop?store=${item.store}&category=${item.cat}`}
               className="group relative aspect-[3/4] rounded-[3rem] overflow-hidden shadow-2xl transition-all duration-700 hover:-translate-y-4"
             >
-              <Image 
-                src={`https://images.unsplash.com/photo-${item.img}?w=800&q=90`}
-                alt={item.name}
-                fill
-                className="object-cover group-hover:scale-110 transition-transform duration-1000 brightness-[0.85] group-hover:brightness-100"
-              />
+              <div className="relative w-full h-full">
+                <Image 
+                  src={`https://images.unsplash.com/photo-${item.img}?w=800&q=90`}
+                  alt={item.name}
+                  fill
+                  sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
+                  className="object-cover group-hover:scale-110 transition-transform duration-1000 brightness-[0.85] group-hover:brightness-100"
+                />
+              </div>
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-10 flex flex-col justify-end">
                   <h4 className="text-white font-playfair text-3xl font-black italic mb-2 tracking-tight">{item.name}.</h4>
                   <p className="text-white/60 font-black text-[10px] uppercase tracking-widest">{item.count}</p>
@@ -272,7 +276,11 @@ export default function HomePage() {
             <p className="text-foreground/40 max-w-xs font-medium leading-relaxed transition-colors">
               Elevate the stroke of midnight with our exclusive selection of artisanal cakes and moonlit blooms.
             </p>
-            <button className="bg-primary text-white font-black px-12 py-5 rounded-[2rem] shadow-2xl shadow-primary/30 hover:bg-foreground transition-all duration-500 active:scale-95 text-[10px] uppercase tracking-widest">
+            <button 
+              type="button"
+              className="bg-primary text-white font-black px-12 py-5 rounded-[2rem] shadow-2xl shadow-primary/30 hover:bg-foreground transition-all duration-500 active:scale-95 text-[10px] uppercase tracking-widest"
+              suppressHydrationWarning
+            >
               Book the Surprise
             </button>
           </div>
@@ -291,7 +299,11 @@ export default function HomePage() {
             <p className="text-background/60 dark:text-white/40 max-w-xs font-medium leading-relaxed transition-colors">
               Bespoke artisanal hampers designed for the modern visionary and high-performance teams.
             </p>
-            <button className="bg-primary dark:bg-white text-white dark:text-black font-black px-12 py-5 rounded-[2rem] shadow-2xl hover:bg-background hover:text-foreground dark:hover:bg-primary dark:hover:text-white transition-all duration-500 active:scale-95 text-[10px] uppercase tracking-widest">
+            <button 
+              type="button"
+              className="bg-primary dark:bg-white text-white dark:text-black font-black px-12 py-5 rounded-[2rem] shadow-2xl hover:bg-background hover:text-foreground dark:hover:bg-primary dark:hover:text-white transition-all duration-500 active:scale-95 text-[10px] uppercase tracking-widest"
+              suppressHydrationWarning
+            >
               Request Portfolio
             </button>
           </div>

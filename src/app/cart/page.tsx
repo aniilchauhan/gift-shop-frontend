@@ -27,7 +27,7 @@ export default function CartPage() {
     return (
       <div className="min-h-screen bg-background transition-colors duration-500 flex flex-col items-center justify-center px-6 pt-24">
         <div className="relative mb-12">
-            <div className="absolute inset-0 bg-primary/20 blur-3xl rounded-full scale-150 animate-pulse" />
+            <div className="absolute inset-0 bg-primary/20 blur-3xl rounded-full scale-150" />
             <div className="w-40 h-40 bg-accent/20 dark:bg-white/5 border border-white/10 rounded-[3rem] flex items-center justify-center relative z-10">
               <ShoppingBasket className="w-16 h-16 text-primary" />
             </div>
