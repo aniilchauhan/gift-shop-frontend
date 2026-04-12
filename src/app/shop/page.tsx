@@ -258,7 +258,7 @@ export default function ShopPage() {
             </div>
 
             {/* Product Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-12">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
               <AnimatePresence mode="popLayout" initial={false}>
                   {filteredProducts.map((p, idx) => (
                       <ProductCard key={p._id} product={p} />
@@ -287,7 +287,7 @@ export default function ShopPage() {
             )}
 
             {loading && (
-                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-12">
+                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
                   {[1,2,3,4,5,6].map(i => (
                       <div key={i} className="aspect-square bg-accent/20 rounded-2xl animate-pulse" />
                   ))}
